@@ -36,6 +36,10 @@ The whole game is `index.html`, with no build step. Near the top of the first sc
 
 Saves live in your own browser, so they don't move between devices.
 
+## Artwork
+
+The pictures in `art/` were made with Gemini from prompts written for this game, then cut up to fit. `squad.webp` is a sheet of 27 portraits, nine across and three down, in the order listed in `SHEET`. `runner.webp` has four poses: two running, one shooting, one celebrating.
+
 ## Unofficial
 
 Not connected to any club, league or competition. Fixtures are drawn up by the game, shirt colours are approximate, and every player is made up.
