@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Up the Pyramid</title>
+<meta name="claude:search" content="Up the Pyramid is a football poker card game for phones. The player manages Nantwich Town and lays poker hands to score goals, working through full home and away fixtures, live league tables and play-offs from the eighth tier to the Premier League. There is an FA Cup, squad links, loans, morale, comic dilemmas, ground upgrades, set-piece puzzles and a daily challenge. It is drawn as a bold green matchday programme with a growing stadium. Other names: football roguelite, deckbuilder, club career game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Hanken+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0a4a2a">
+<style>
+:root{color-scheme:light;--grn:#0f8a45;--dk:#0a4a2a;--ink:#10231a;--paper:#fffdf5;--yel:#ffd21f;--red:#d62828;--hd:"Bowlby One",Impact,sans-serif;--tx:"Hanken Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--dk);color:var(--ink);font:500 16px/1.4 var(--tx);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2{font:400 30px/1.05 var(--hd);margin:0}p{margin:0}
+.btn{min-height:48px;padding:8px 14px;border:3px solid var(--ink);border-radius:8px;background:var(--paper);font-weight:800;box-shadow:0 4px 0 var(--ink);line-height:1.15}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.go{background:var(--yel)}.btn:disabled{opacity:.45}.btn small{display:block;font-size:13px;font-weight:700}
+.row{display:flex;gap:9px}.row .btn{flex:1}
+#app{height:100%;max-width:560px;margin:auto;position:relative;overflow:hidden;background:var(--grn)}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}.scr.on{display:flex}
+.pill{display:flex;align-items:center;gap:5px;font-weight:800;font-size:18px}.pill svg{width:24px;height:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s0" viewBox="0 0 24 24"><path d="M6 23v-7L2.500 11c-1.200-2 1.200-3.600 2.600-2L7 11V4c0-2.200 3-2.200 3 0v-.8c0-2.300 3.200-2.300 3.200 0V4c0-2 3-2 3 0v2c0-1.800 2.800-1.800 2.800 0v8c0 2-1 3-1 5v4z"/><path d="M6 19h12" stroke="#fffdf5" stroke-width="2"/></symbol>
+<symbol id="s1" viewBox="0 0 24 24"><path d="M3 3h8l1 6c4 2 10 2 10 7v2H3z"/><path d="M4 18h2v3H4zM8 18h2v3H8zM15 18h2v3h-2zM19 18h2v3h-2z"/><path d="M12 8l3-1M13.500 10.500l3-1.500" stroke="#fffdf5" stroke-width="1.600"/></symbol>
+<symbol id="s2" viewBox="0 0 24 24"><path d="M2 8h20v5h-6.500A7 7 0 1 1 4 10.500z"/><circle cx="9.500" cy="15" r="3" fill="#fffdf5"/><path d="M8 1v4M13 2l-1 3M3 2l1.500 3" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="s3" viewBox="0 0 24 24"><path d="M3 2h18v7H3zM5 9h6v11H5zM13 9h6v7h-6z"/><path d="M5 20v3M8 20v3M11 20v3M13 16v3M16 16v3M19 16v3" stroke="currentColor" stroke-width="1.600"/><path d="M8 2v7M16 2v7M5 13h6M5 17h6M13 13h6" stroke="#fffdf5" stroke-width="1.800"/></symbol>
+<symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd21f" stroke="#10231a" stroke-width="2.500"/><path d="M15 8c-3-2.500-6-.5-5 3 1 3 .5 4-1.500 5.500H16M8 12.500h5" fill="none" stroke="#10231a" stroke-width="2"/></symbol>
+<symbol id="ball" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#10231a" stroke-width="2.500"/><path d="M16 10l6 4.500-2.300 7h-7.400L10 14.500zM16 2v8M29 13l-7 1.500M24 27l-4.300-5.500M8 27l4.300-5.500M3 13l7 1.500" fill="#10231a" stroke="#10231a" stroke-width="2"/></symbol>
+</defs></svg>
+<main id="app">
+<style>
+#title{background:#8fd3f4}#title h1{font-size:clamp(50px,15.5vw,84px);line-height:.92;padding:28px 20px 6px}
+#title p{margin:0 20px;font-weight:700;font-size:17px;max-width:20em}#title>svg{flex:1;width:100%;min-height:0;margin-top:8px}
+#tbox{display:grid;gap:12px;position:absolute;left:18px;right:18px;bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+</style>
+<section class="scr" id="title"><h1>Up the Pyramid</h1><p>Play your cards right and take Nantwich Town from the eighth tier to the Premier League.</p><svg id="tart" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div id="tbox"><div class="row" id="tbtn"></div><div class="row" id="tb2"></div></div></section>
+<style>
+#hub{background:var(--paper)}
+#hh{background:var(--grn);color:#fff;padding:12px 16px 14px;display:flex;gap:12px;align-items:center;border-bottom:4px solid var(--ink)}
+#hh>div:nth-child(2){flex:1}#hh b{display:block;font:400 20px/1.1 var(--hd)}#hh span{font-weight:700;font-size:14px}#hh>svg{width:50px;height:50px}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--dk)}
+#tabs button{min-height:46px;color:#fff;font-weight:800;font-size:14px;border-bottom:4px solid var(--ink)}#tabs .on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+#pane{flex:1;overflow:auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;align-content:start}
+.tie{background:var(--dk);color:#fff;border-radius:12px;border:3px solid var(--ink);padding:14px 12px;text-align:center}
+.tie .v{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;margin:8px 0}.tie .v svg{width:min(84px,22vw);height:auto;display:block;margin:auto}
+.tie .v b{display:block;font-size:17px;line-height:1.15;margin-top:4px}.tie .v i{font:400 24px/1 var(--hd);color:var(--yel)}.tie small{font-size:14px;font-weight:700}
+.form i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:5px;font:800 14px/1 var(--tx);color:#fff;margin:0 2px;background:#55665c}.form .W{background:var(--grn)}.form .L{background:var(--red)}
+.note{background:var(--yel);border:3px solid var(--ink);border-radius:8px;padding:9px 12px;font-weight:700;font-size:15px}
+.tb{width:100%;border-collapse:collapse;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.tb th{font-size:13px;text-align:right;padding:4px 3px}.tb td{padding:6px 3px;text-align:right;border-top:1px solid #10231a22}.tb td:nth-child(2),.tb th:nth-child(2){text-align:left;width:52%}
+.tb td:first-child{border-left:6px solid transparent;text-align:center;width:34px}.tb .up td:first-child{border-left-color:var(--grn)}.tb .po td:first-child{border-left-color:#1d4fb8}.tb .dn td:first-child{border-left-color:var(--red)}
+.tb .me{background:var(--yel)}.key{display:flex;gap:14px;font-size:14px;font-weight:700;flex-wrap:wrap}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px}
+.fx{display:grid;grid-template-columns:62px 26px 1fr auto;gap:8px;align-items:center;width:100%;text-align:left;min-height:44px;border-top:1px solid #10231a22;font-weight:700;font-size:15px}
+.fx svg{width:24px;height:24px}.fx.nx{background:var(--yel)}.fx time{font-size:14px;padding-left:6px}.fx s{text-decoration:none;font-weight:800;padding-right:6px}
+.res{display:grid;grid-template-columns:1fr 46px 1fr;gap:6px;font-size:15px;font-weight:700;padding:5px 0;border-top:1px solid #10231a22}.res span:first-child{text-align:right}.res i{font-style:normal;font-weight:800;text-align:center}.res.me{background:var(--yel)}
+</style>
+<section class="scr" id="hub"><div id="hh"></div><div id="tabs"></div><div id="pane"></div></section>
+<style>
+#top{display:flex;align-items:center;gap:10px;padding:8px 14px 6px;background:var(--dk);color:#fff}
+#sc{flex:1;font:400 18px/1.1 var(--hd)}#sc span{display:block;font:700 14px/1.3 var(--tx)}
+.ico{width:44px;height:44px;border:3px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);font:400 18px/1 var(--hd)}
+#crew,.five{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}#crew{padding:2px 14px 8px;background:var(--dk)}
+.mate{height:64px;border:3px solid var(--ink);border-radius:8px;overflow:hidden;position:relative;background:#7cc4ee}.mate svg{width:100%;height:100%;display:block}
+.mate i{position:absolute;right:0;bottom:0;background:var(--ink);color:var(--yel);font:800 13px/1 var(--tx);padding:3px 5px;border-radius:6px 0 0 0}
+.berth{height:64px;border:3px dashed #ffffff55;border-radius:8px}.sheet .berth,#pane .berth{border-color:#10231a55}
+#scene{flex:1;position:relative;min-height:225px;overflow:hidden;background:#8fd3f4}
+#scene>svg{position:absolute;inset:0;width:100%;height:100%}
+#run{position:absolute;bottom:128px;width:66px;left:0;transition:left .6s cubic-bezier(.3,1.2,.5,1)}#run svg{width:100%;display:block;overflow:visible}
+#run.go svg{animation:jog .3s 3}@keyframes jog{50%{transform:translateY(-6px) rotate(3deg)}}
+#goal{position:absolute;bottom:126px;right:-6px;width:74px}#goal.hit{animation:net .5s}@keyframes net{40%{transform:translateX(8px) scale(1.06)}}
+#crew.six,.five.six{grid-template-columns:repeat(6,1fr);gap:5px}.mate.loan{border-style:dashed;border-color:var(--yel)}#pane .mate.loan{border-color:var(--red)}
+.lk{color:#0b6b35;font-weight:800}.lnk{display:grid;grid-template-columns:128px 1fr;gap:10px;padding:7px 8px;border-top:1px solid #10231a22;font-size:14px;line-height:1.25}.lnk.on{background:var(--yel)}
+.mor{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.mor div{height:16px;border:3px solid var(--ink);border-radius:8px;overflow:hidden}.mor i{display:block;height:100%;background:var(--grn)}
+.gview svg{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:12px}.sets{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.sets .btn{padding:6px 2px;font-size:18px}
+#board{position:absolute;left:14px;right:14px;top:8px;background:var(--ink);color:var(--paper);border-radius:8px;padding:8px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2;min-height:62px}
+#board .t{font:400 16px/1.1 var(--hd)}#board small{display:block;font-size:13px;font-weight:700}#board .n{font:400 20px/1.1 var(--hd);white-space:nowrap;text-align:right;color:var(--yel)}
+#shout{position:absolute;left:0;right:0;top:36%;text-align:center;font:400 48px/1 var(--hd);color:var(--yel);-webkit-text-stroke:2px var(--ink);paint-order:stroke;z-index:5;pointer-events:none}
+#shout span{display:inline-block;animation:sh .35s}@keyframes sh{from{transform:scale(.3) rotate(-8deg)}}
+#slots{position:absolute;left:14px;right:14px;bottom:10px;display:grid;grid-template-columns:repeat(5,1fr);gap:7px;z-index:3}
+.slot{aspect-ratio:68/98;border:3px solid #fff;border-radius:8px;background:#0a4a2a99;position:relative;display:grid;place-items:center;font:700 13px/1.1 var(--tx);text-align:center}
+.slot.arm{background:var(--yel);border-color:var(--ink);box-shadow:0 0 0 4px var(--yel)}.slot .card{position:absolute;inset:-3px;width:auto;height:auto}
+.card{width:70px;height:98px;border:3px solid var(--ink);border-radius:8px;background:var(--paper);position:relative;flex:none;text-align:left}
+.card .r{position:absolute;left:5px;top:3px;font:400 20px/1.1 var(--hd)}.card .s{position:absolute;left:5px;top:27px;width:19px;height:19px}.card .m{position:absolute;right:5px;bottom:6px;width:50%;height:auto}
+.card em{position:absolute;right:3px;top:3px;font:800 13px/1 var(--tx);background:var(--yel);color:var(--ink);border-radius:4px;padding:2px 3px}
+.card svg{fill:currentColor}.card.c0{color:#0b7a3b}.card.c1{color:#1a1a1a}.card.c2{color:#1d4fb8}.card.c3{color:var(--red)}
+.card.back{background:repeating-linear-gradient(45deg,var(--grn) 0 8px,#fff 8px 16px)}.card.in{animation:deal .3s backwards}@keyframes deal{from{transform:translateY(120px) rotate(8deg)}}
+.hit{animation:hit .28s}@keyframes hit{40%{transform:translateY(-12px) rotate(-3deg) scale(1.08)}}
+.pop{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);background:var(--ink);color:#fff;font:800 14px/1 var(--tx);padding:5px 6px;border-radius:6px;white-space:nowrap;z-index:9;pointer-events:none}.mate .pop{top:50%;transform:translate(-50%,-50%)}
+#bench{background:var(--dk);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:6px solid #fff}
+#hand{display:flex;height:100px;align-items:flex-end}
+#acts{display:grid;grid-template-columns:1fr auto 1.25fr;gap:9px;margin-top:11px}
+@media(max-height:690px){.mate,.berth{height:50px}.slot{aspect-ratio:68/84}#hand{height:88px}.card{height:86px}#scene{min-height:200px}#run,#goal{bottom:104px}}
+#over{position:absolute;inset:0;background:#0a2a1ad9;z-index:20;display:none;align-items:flex-end}#over.on{display:flex}
+.sheet{background:var(--paper);width:100%;max-height:94%;overflow:auto;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:13px}
+.offer{display:grid;grid-template-columns:60px 1fr auto;gap:11px;align-items:center}.offer .mate{width:60px}.offer b{display:block;line-height:1.2}.offer small{display:block;font-size:14px;line-height:1.25}.offer .btn{padding:6px 9px;min-width:66px}
+.svc{width:60px;height:60px;border:3px solid var(--ink);border-radius:8px;background:var(--yel);display:grid;place-items:center;font:400 18px var(--hd)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,70px);gap:9px;justify-content:center}
+.lv{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;font-weight:700}.lv span:nth-child(n+2){text-align:right}
+.big{font:400 54px/1 var(--hd);text-align:center}
+</style>
+<section class="scr" id="play"><div id="top"></div><div id="crew"></div><div id="scene"><svg id="ground" viewBox="0 0 400 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div id="goal"><svg viewBox="0 0 74 84"><path d="M8 82V8h64" fill="none" stroke="#10231a" stroke-width="10"/><path d="M8 24h66M8 40h66M8 56h66M8 72h66M24 8v74M40 8v74M56 8v74" stroke="#ffffffb0" stroke-width="2"/><path d="M8 82V8h64" fill="none" stroke="#fff" stroke-width="5"/></svg></div><div id="run"></div><div id="board"></div><div id="shout" aria-live="polite"></div><div id="slots"></div></div><div id="bench"><div id="hand"></div><div id="acts"></div></div></section>
+<div id="over"></div>
+</main>
+<script>
+/*ENGINE*/
+/* every dice roll goes through RAND so the daily challenge can be the same for everyone */
+let RAND=Math.random;const seeded=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ME='Nantwich Town',SUIT=['Gloves','Boots','Whistles','Scarves'],RN=r=>r<11?''+r:({11:'J',12:'Q',13:'K',14:'A'})[r],VAL=r=>r==14?15:r;
+const HANDS={lone:['Lone card',10,1],pair:['Pair',20,2],two:['Two pair',35,2],three:['Three of a kind',45,3],straight:['Straight',55,4],flush:['Flush',60,4],full:['Full house',70,5],four:['Four of a kind',85,7],sflush:['Straight flush',110,9],five:['Five of a kind',130,12]};
+/* Divisions, lowest first. Clubs are the real 2026/27 line-ups; letters are rough shirt colours. */
+const DIV=[
+{n:'Northern Premier League West',s:'NPL West',auto:1,po:6,down:4,c:'Bootle:yb|Stafford Rangers:kw|Clitheroe:bw|Mossley:wk|Atherton Collieries:kw|Prescot Cables:ak|Wythenshawe:bw|Shifnal Town:rw|Witton Albion:rw|Hanley Town:bw|Stalybridge Celtic:bw|Runcorn Linnets:gy|Newcastle Town:bw|Nantwich Town:gw|Chasetown:bw|Lower Breck:rk|Kidsgrove Athletic:bw|Congleton Town:kw|Padiham:bw|Vauxhall Motors:wb|Lichfield City:bw|1874 Northwich:gk',pool:'Winsford United:bw|Droylsden:rw|Abbey Hey:rk|Chadderton:rw|Burscough:gw|Northwich Victoria:gw|Irlam:bw|Cheadle Town:wk|Skelmersdale United:bw|Barnoldswick Town:by|Stockport Town:yb|Pilkington:gw'},
+{n:'Northern Premier League Premier Division',s:'NPL Premier',auto:1,po:6,down:4,c:'Redcar Athletic:rw|Cleethorpes Town:bk|Curzon Ashton:bw|Guiseley:wn|Bury:wb|Warrington Rylands 1906:bw|Avro:rk|Warrington Town:yb|Gainsborough Trinity:bw|Workington:rw|Stockton Town:yb|Quorn:rw|Hyde United:rw|Emley:cs|FC United of Manchester:rw|Leek Town:bw|Lancaster City:bw|Alfreton Town:rw|Ashton United:rk|Whitby Town:bw|Ilkeston Town:rw|Bamber Bridge:wk',pool:'Morpeth Town:ak|Stocksbridge Park Steels:yb|Matlock Town:bw|Belper Town:yk|Basford United:ak|Mickleover:rk|Blyth Spartans:gw|Pontefract Collieries:bw|Dunston UTS:bw|Sheffield FC:rk|Grantham Town:kw|Long Eaton United:bk'},
+{n:'National League North',s:'NL North',auto:1,po:6,down:4,c:'South Shields:cs|Hereford:wk|Chester:bw|Hednesford Town:wk|Oxford City:bw|Macclesfield:bw|Morecambe:rw|AFC Telford United:wn|King\'s Lynn Town:by|Buxton:bw|Worksop Town:ak|Marine:wk|Chorley:kw|Spalding United:bw|Brackley Town:rw|Scarborough Athletic:rw|Bedford Town:bw|Harborough Town:yk|Merthyr Town:wk|Hebburn Town:yn|Radcliffe:bw|Darlington:wk|Southport:yk|Spennymoor Town:wk',pool:'Banbury United:rp|Stourbridge:rw|Halesowen Town:bw|Stratford Town:bw|Leiston:rb|Needham Market:rw|Peterborough Sports:bw|Alvechurch:ak|Redditch United:rk|Rushall Olympic:ak'},
+{n:'National League',s:'National League',auto:1,po:6,down:4,c:'Boreham Wood:wk|Southend United:nw|Carlisle United:bw|Yeovil Town:gw|Harrogate Town:yk|Worthing:rw|AFC Fylde:wb|Altrincham:rw|FC Halifax Town:bw|Barrow:bw|Woking:rw|Eastleigh:bw|Forest Green Rovers:gk|Hartlepool United:bw|Aldershot Town:rb|Kidderminster Harriers:rw|Sutton United:ab|Hornchurch:rw|Wealdstone:bw|Solihull Moors:yb|Tamworth:rk|Boston United:ak|Scunthorpe United:cs|Gateshead:wk',pool:'Torquay United:yb|Dorking Wanderers:rw|Maidstone United:ak|Dagenham and Redbridge:rb|Ebbsfleet United:rw|Maidenhead United:kw|Braintree Town:ob|Truro City:wk|Weston-super-Mare:wb|Chelmsford City:cw'},
+{n:'League Two',s:'League Two',auto:3,po:4,down:2,c:'Barnet:ak|Salford City:rw|Chesterfield:bw|Tranmere Rovers:wb|Walsall:rw|Grimsby Town:kw|Port Vale:wk|Fleetwood Town:rw|Gillingham:bw|York City:rn|Crewe Alexandra:rw|Newport County:ak|Exeter City:rw|Cheltenham Town:rw|Accrington Stanley:rw|Rochdale:bk|Oldham Athletic:bw|Shrewsbury Town:ba|Swindon Town:rw|Colchester United:bw|Northampton Town:cw|Bristol Rovers:bw|Crawley Town:rw|Rotherham United:rw'},
+{n:'League One',s:'League One',auto:2,po:4,down:4,c:'Stockport County:bw|Huddersfield Town:bw|Oxford United:yn|Luton Town:on|Reading:bw|Bradford City:ca|Leicester City:bw|Sheffield Wednesday:bw|Plymouth Argyle:gw|Wigan Athletic:bw|Milton Keynes Dons:wk|Leyton Orient:rw|Mansfield Town:yb|Notts County:kw|Wycombe Wanderers:sn|Stevenage:wr|Doncaster Rovers:rw|AFC Wimbledon:by|Cambridge United:ak|Burton Albion:yk|Peterborough United:bw|Blackpool:ow|Barnsley:rw|Bromley:wk'},
+{n:'Championship',s:'Championship',auto:2,po:6,down:3,c:'Middlesbrough:rw|Wolverhampton Wanderers:ok|West Bromwich Albion:nw|Stoke City:rw|Birmingham City:bw|Swansea City:wk|West Ham United:cs|Southampton:rw|Norwich City:yg|Sheffield United:rw|Watford:yk|Derby County:wk|Wrexham:rw|Millwall:nw|Blackburn Rovers:bw|Portsmouth:bw|Queens Park Rangers:bw|Cardiff City:bw|Charlton Athletic:rw|Bolton Wanderers:wn|Lincoln City:rw|Bristol City:rw|Burnley:cs|Preston North End:wn'},
+{n:'Premier League',s:'Premier League',auto:1,po:0,down:3,c:'Arsenal:rw|Manchester City:sw|Liverpool:rr|Manchester United:rk|Aston Villa:cs|Chelsea:bb|Newcastle United:kw|Tottenham Hotspur:wn|Brighton and Hove Albion:bw|Bournemouth:rk|Crystal Palace:rb|Everton:bw|Nottingham Forest:rw|Brentford:rw|Fulham:wk|Sunderland:rw|Leeds United:wb|Coventry City:sw|Ipswich Town:bw|Hull City:ak'}];
+const COL={r:'#d62828',w:'#ffffff',b:'#1d4fb8',n:'#17264f',k:'#1a1a1a',y:'#ffd21f',g:'#0f8a45',c:'#7a1f3d',o:'#f47b20',s:'#7cc4ee',a:'#f9a51a',p:'#6a3fa0'};
+const KIT={};DIV.forEach(d=>{for(const f of['c','pool'])d[f]=(d[f]||'').split('|').filter(Boolean).map(x=>{const[n,k]=x.split(':');KIT[n]=[COL[k[0]],COL[k[1]]];return n})});
+/* squad: d(L) text; c per card, e after cards; L is star level */
+const SQ={
+boot:{n:'Boot boy',d:L=>`Each Boot laid gives +${4*L} belief`,$:10,c:(k,x,L)=>k.s==1&&{m:4*L}},
+glove:{n:'Safe hands',d:L=>`Each Glove laid gives +${25*L} skill`,$:8,c:(k,x,L)=>k.s==0&&{h:25*L}},
+whis:{n:'Free-kick wizard',d:L=>`Each Whistle laid: belief times ${(1.15+.05*L).toFixed(2)}`,$:14,c:(k,x,L)=>k.s==2&&{x:1.15+.05*L}},
+fan:{n:'Terrace favourite',d:L=>`First Scarf in an attack: 1 coin and +${6*L} belief`,$:10,c:(k,x,L)=>k.s==3&&!x.fan&&(x.fan=1)&&{coin:1,m:6*L}},
+twins:{n:'Twin full-backs',d:L=>`+${9*L} belief if the attack holds a pair`,$:8,e:(x,L)=>x.most>1&&{m:9*L}},
+box:{n:'Box to box',d:L=>`Straights: belief times ${2+L}`,$:12,e:(x,L)=>/straight|sflush/.test(x.type)&&{x:2+L}},
+kitman:{n:'The kit man',d:L=>`Flushes: belief times ${1.5+L}`,$:12,e:(x,L)=>/flush/.test(x.type)&&{x:1.5+L}},
+stan:{n:'Second-half Stan',d:L=>`+${6*L} belief for each attack already made`,$:10,e:(x,L)=>x.G.used&&{m:6*L*x.G.used}},
+skip:{n:'Old skipper',d:L=>`The armband card scores ${1+(L>>1)} more time${L>1?'s':''}`,$:14},
+hero:{n:'Injury-time hero',d:L=>`Last attack of a match: belief times ${2+L}`,$:12,e:(x,L)=>x.G.att==1&&{x:2+L}},
+route:{n:'Route one',d:L=>`+${90*L} skill when you lay three cards or fewer`,$:8,e:(x,L)=>x.cards.length<4&&{h:90*L}},
+cat:{n:'Stadium cat',d:L=>`+${1+L} subs every match`,$:10},
+kid:{n:'Academy kid',d:L=>`Hold ${1+(L>>1)} more card${L>1?'s':''} in hand`,$:12},
+treas:{n:'The treasurer',d:L=>`${L} extra coin${L>1?'s':''} after every match`,$:12},
+rec:{n:'Record signing',d:L=>`Each ace laid gives +${30*L} skill and +${5*L} belief`,$:10,c:(k,x,L)=>k.r==14&&{h:30*L,m:5*L}},
+sun:{n:'Sunday leaguer',d:L=>`Each 2, 3, 4 or 5 laid gives +${5*L} belief`,$:8,c:(k,x,L)=>k.r<6&&{m:5*L}},
+intl:{n:'Ex-international',d:L=>`Each J, Q or K laid gives +${30*L} skill`,$:8,c:(k,x,L)=>k.r>10&&k.r<14&&{h:30*L}},
+chair:{n:'The chairman',d:L=>`+${L} belief per coin you hold, up to 15 coins`,$:10,e:(x,L)=>x.S.coins>0&&{m:L*Math.min(15,x.S.coins)}},
+sue:{n:'Lucky-scarf Sue',d:L=>`+${2*L} belief per match unbeaten, up to 10 matches`,$:10,e:(x,L)=>x.S.unb&&{m:2*L*Math.min(10,x.S.unb)}},
+sub:{n:'Super sub',d:L=>`+${40*L} skill for each sub used this match`,$:10,e:(x,L)=>x.G.subbed&&{h:40*L*x.G.subbed}},
+len:{n:'Long-throw Len',d:L=>`The first card you lay scores ${1+(L>>1)} more time${L>1?'s':''}`,$:12},
+seven:{n:'The number seven',d:L=>`Each 3, 5, 7 or 9 laid gives +${15*L} skill and +${2*L} belief`,$:8,c:(k,x,L)=>k.r<10&&k.r%2&&{h:15*L,m:2*L}},
+away:{n:'Away-day legend',d:L=>`Away from home: belief times ${1.5+.5*L}`,$:10,e:(x,L)=>!x.G.home&&{x:1.5+.5*L}},
+twelve:{n:'Twelfth man',d:L=>`At home: belief times ${1.5+.5*L}`,$:10,e:(x,L)=>x.G.home&&{x:1.5+.5*L}},
+gk:{n:'Big Dave in goal',d:L=>`Danger is ${4+3*L} points lower on every attack`,$:12},
+cb:{n:'No-nonsense stopper',d:L=>`Each Glove laid cuts danger by ${1+L} more points`,$:10}};
+const COND={slack:['No armband','The captain is suspended. No slot scores twice.'],calm:['Injury crisis','You only have one sub.'],dark:['Dodgy ref','One suit scores nothing: '],cross:['Frozen pitch','Every attack starts with half its belief.'],repeat:['Worked out','Repeating a hand type halves its score.'],rope:['Time-wasters','One fewer attack.'],fog:['Fog','Two cards in every fresh hand come face down.']};
+const TRAIN=[0,14,26,42,62],SVC={gild:['Shooting practice','One card scores +30 skill for good',3],salt:['Team talk','One card scores +4 belief for good',4],twin:['Loan signing','Adds a copy of a card to your deck',4],sink:['Release two','Removes two cards from your deck',3],dye:['Switch position','Two cards take the first one\u2019s suit',3]};
+const rnd=n=>Math.floor(RAND()*n),shuf=a=>{for(let i=a.length;i>1;){const j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const team=S=>S.loan?[...S.crew,S.loan]:S.crew,mateL=(S,k)=>{const a=team(S).find(a=>a.k==k);return a?a.L:0};
+/* links: two or three team-mates from the same group */
+const LINK={
+back:{n:'Back line',k:['glove','gk','cb','twins','route'],d:['Danger 4 points lower','Danger 8 points lower'],dg:[.04,.08]},
+front:{n:'Front line',k:['boot','hero','seven','stan','box'],d:['Belief times 1.15','Belief times 1.35'],e:[{x:1.15},{x:1.35}]},
+old:{n:'Old guard',k:['skip','intl','whis','len','sun'],d:['+50 skill every attack','+130 skill every attack'],e:[{h:50},{h:130}]},
+terr:{n:'The terraces',k:['fan','sue','twelve','away','cat'],d:['+8 belief every attack','+20 belief every attack'],e:[{m:8},{m:20}]},
+staff:{n:'Boot room',k:['kitman','treas','chair'],d:['1 extra coin a match','3 extra coins a match'],pay:[1,3]},
+kids:{n:'New blood',k:['rec','kid','sub'],d:['1 extra sub','2 extra subs'],subs:[1,2]}};
+const linkOf=k=>Object.keys(LINK).find(g=>LINK[g].k.includes(k)),links=S=>Object.keys(LINK).map(g=>[g,Math.min(3,team(S).filter(a=>LINK[g].k.includes(a.k)).length)]).filter(x=>x[1]>1);
+const linkSum=(S,f)=>links(S).reduce((t,[g,n])=>t+(LINK[g][f]?LINK[g][f][n-2]:0),0);
+/* the ground */
+const GR={stand:['New stand',l=>`Belief ${8*l}% higher at home`],pitch:['Better pitch',l=>`+${25*l} skill on every attack at home`],tea:['Tea hut',l=>`${l} extra coin${l>1?'s':''} from every home match`],lights:['Floodlights',l=>`Belief ${12*l}% higher in midweek and cup matches`],dress:['Dressing room',l=>`+${l} morale after every match`],acad:['Academy',l=>`Each summer ${l} young player${l>1?'s join':' joins'}: an ace or picture card with +20 skill`]};
+const GRC=[25,60,120],grCost=(S,k)=>GRC[S.gr[k]];
+const extras=()=>({mor:50,gr:{stand:0,pitch:0,tea:0,lights:0,dress:0,acad:0},loan:null,nx:null,dil:null,dseen:[],trophies:[]});
+/* season */
+function newCareer(){const S={v:2,season:2026,tier:0,coins:22,crew:[],deck:[],uid:52,plays:{},buys:{},unb:0,best:0,hist:[],top:{},rate:{},...extras(),div:DIV.map(d=>[...d.c]),pool:DIV.map(d=>shuf([...d.pool]))};
+for(let s=0;s<4;s++)for(let r=2;r<15;r++)S.deck.push({id:s*13+r-2,r,s,h:0,m:0});
+S.div.forEach(d=>d.forEach((c,i)=>S.rate[c]=.55-1.1*i/(d.length-1)));startSeason(S);stock(S);return S}
+function dates(y,R){const D=86400000,sat=[];let t=Date.UTC(y,7,8);while(new Date(t).getUTCDay()!=6)t+=D;for(let i=0;i<38;i++)sat.push(t+i*7*D);const bx=Date.UTC(y,11,26);let k=0;sat.forEach((x,i)=>{if(Math.abs(x-bx)<Math.abs(sat[k]-bx))k=i});sat[k]=bx;
+const ex=R-38;for(let i=0;i<ex;i++)sat.push(t+(2+Math.floor((i+.5)*34/ex))*7*D+3*D);return sat.sort((a,b)=>a-b)}
+function startSeason(S){const n=S.div[S.tier].length,o=shuf([...S.div[S.tier]]),h=n-1,rs=[];
+for(let r=0;r<h;r++){const a=o.map((_,i)=>i?1+(i-1+r)%h:0).map(i=>o[i]),ps=[];for(let i=0;i<n/2;i++){const p=[a[i],a[n-1-i]];if(i?i%2:r%2)p.reverse();ps.push(p)}rs.push(ps)}
+S.rounds=[...rs,...rs.map(p=>p.map(([a,b])=>[b,a]))];S.res=[];S.dates=dates(S.season,S.rounds.length);S.r=0;S.po=null;S.phase='hub';S.g=null;S.unb=0;
+S.cup={r:0,in:true,ties:null,prev:[],log:[]};
+S.cond=S.rounds.map((_,i)=>i>1&&RAND()<.2?{k:Object.keys(COND)[rnd(7)],suit:rnd(4)}:null);cupTick(S)}
+const pois=l=>{let k=0,p=RAND();const e=Math.exp(-l);while(p>e){k++;p*=RAND()}return k};
+const tierOf=(S,c)=>{let t=S.div.findIndex(d=>d.includes(c));return t<0?Math.max(0,S.pool.findIndex(d=>d.includes(c))):t};
+const simScore=(S,a,b,cup)=>{const d=(S.rate[a]??-.55)-(S.rate[b]??-.55)+(cup?.6*(tierOf(S,a)-tierOf(S,b)):0);return[pois(1.5*Math.exp(.55*d)),pois(1.2*Math.exp(-.55*d))]};
+function table(S,clubs=S.div[S.tier]){const t={};clubs.forEach(c=>t[c]={c,p:0,w:0,d:0,l:0,f:0,a:0,pts:0});S.res.forEach((rr,r)=>rr.forEach(([x,y],i)=>{const[A,B]=S.rounds[r][i].map(c=>t[c]);A.p++;B.p++;A.f+=x;A.a+=y;B.f+=y;B.a+=x;x>y?(A.w++,B.l++,A.pts+=3):x<y?(B.w++,A.l++,B.pts+=3):(A.d++,B.d++,A.pts++,B.pts++)}));
+return Object.values(t).sort((a,b)=>b.pts-a.pts||(b.f-b.a)-(a.f-a.a)||b.f-a.f||(a.c<b.c?-1:1))}
+const place=S=>table(S).findIndex(x=>x.c==ME)+1;
+const kind=S=>S.po?'po':S.cup&&S.cup.ties&&S.cup.ties.some(p=>p.includes(ME))?'cup':'league';
+const nextFix=S=>{if(kind(S)=='cup')return S.cup.ties.find(p=>p.includes(ME));if(S.po)return S.po.pairs.find(p=>p.includes(ME));return S.rounds[S.r]&&S.rounds[S.r].find(p=>p.includes(ME))};
+/* FA Cup. Early qualifying rounds only draw your own tie; from the third qualifying round the whole draw is real */
+const CUP=[['Preliminary round',7,19],['First qualifying round',8,2],['Second qualifying round',8,16],['Third qualifying round',8,30],['Fourth qualifying round',9,14],['First round',10,4],['Second round',10,25],['Third round',0,6],['Fourth round',0,27],['Fifth round',1,17],['Quarter-final',2,10],['Semi-final',3,7],['Final',4,15]],ENTRY=[0,1,2,4,5,5,7,7],FIELD={3:80,4:64,5:80,6:40,7:64,8:32,9:16,10:8,11:4,12:2};
+const cupDate=(S,r)=>{const[,m,d]=CUP[r];let t=Date.UTC(S.season+(m<6?1:0),m,d);const w=r==12?6:3;while(new Date(t).getUTCDay()!=w)t+=864e5;return t};
+function cupDraw(S){const C=S.cup,r=C.r,me=C.in&&r>=ENTRY[S.tier];if(r<3){if(!me){C.ties=[];return}const ts=r?[0,1,2].slice(0,r+1):[0],o=shuf(ts.flatMap(t=>[...S.div[t],...S.pool[t].slice(0,r?0:6)]).filter(c=>c!=ME))[0];C.ties=[rnd(2)?[ME,o]:[o,ME]];return}
+let f=r==3?[0,1,2].flatMap(t=>S.div[t]):[...C.prev,...ENTRY.flatMap((e,t)=>e==r?S.div[t]:[])];f=[...new Set(f)].filter(c=>c!=ME);if(me)f.unshift(ME);const more=shuf([...[0,1,2].flatMap(t=>S.pool[t]),...S.div.slice(0,5).flat()]).filter(c=>c!=ME&&!f.includes(c));while(f.length<FIELD[r])f.push(more.pop());f=shuf(me?[ME,...shuf(f.slice(1)).slice(0,FIELD[r]-1)]:shuf(f).slice(0,FIELD[r]));C.ties=[];while(f.length)C.ties.push([f.pop(),f.pop()])}
+function cupRound(S,mine){const C=S.cup;C.done=C.ties.map(p=>{if(mine&&p.includes(ME))return[...p,...(p[0]==ME?[mine.gf,mine.ga]:[mine.ga,mine.gf]),mine.pens?1:0,mine.w?ME:p.find(c=>c!=ME)];const[x,y]=ko(S,p,1);return[...p,x,y,0,x>y?p[0]:p[1]]});C.doneR=C.r;C.prev=C.done.map(x=>x[5]);
+const m=C.done.find(x=>x.includes(ME));if(m){C.log.push([C.r,...m]);if(m[5]!=ME)C.in=false}C.ties=null;C.r++;if(C.r==13)C.win=C.prev[0]}
+function cupTick(S){const C=S.cup;while(C.r<13){const due=S.r>=S.rounds.length||cupDate(S,C.r)<S.dates[S.r];if(!due)return;if(!C.ties)cupDraw(S);if(C.ties.some(p=>p.includes(ME)))return;cupRound(S)}}
+/* match. MARK is the points needed for the first goal in each division */
+const MARK=[1700,26000,52000,72000,105000,132000,185000,225000],cum=n=>{let c=0,k=1;while(n--){c+=k;k*=2}return c};
+function startMatch(S){const kd=kind(S),cup=kd=='cup',f=nextFix(S),home=f[0]==ME,neutral=cup?S.cup.r>10:!!S.po&&S.po.r==2,op=home?f[1]:f[0],ot=tierOf(S,op),gap=cup?Math.max(-5,Math.min(5,ot-S.tier)):0,rt=S.rate[op]??-.55,nx=S.nx||{};S.nx=null;const co=kd!='league'?null:S.cond[S.r],mid=cup||kd=='league'&&new Date(S.dates[S.r]).getUTCDay()!=6;
+const G=S.g={op,home,rt,co,kd,cr:cup?S.cup.r:S.po?S.po.r:0,neutral,ot,gap,mid,ko:kd!='league',nx,p:0,gf:0,ga:0,used:0,subbed:0,done:[],laid:[],hand:[],fog:[],ev:[],att:4,subs:3+(nx.subs||0)+linkSum(S,'subs')+(mateL(S,'cat')?1+mateL(S,'cat'):0),size:8+(mateL(S,'kid')?1+(mateL(S,'kid')>>1):0),arm:rnd(5),
+mark:Math.round(MARK[S.tier]*Math.exp(.35*rt)*(neutral?1:home?.93:1.08)*1.5**gap),dang:Math.min(.7,.33*Math.exp(.55*rt)*(neutral?1:home?.88:1.12)*(1+.03*S.tier)*(1+.13*gap)+(nx.dang||0))};
+if(co&&co.k=='calm')G.subs=1;if(co&&co.k=='rope')G.att=3;G.subs=Math.max(0,G.subs);S.pile=shuf(S.deck.map(c=>c.id));S.phase='play';draw(S)}
+function draw(S){const G=S.g,got=[];while(G.hand.length<G.size){if(!S.pile.length){S.pile=shuf(S.deck.map(c=>c.id).filter(i=>!G.hand.includes(i)));if(!S.pile.length)break}const c=S.pile.pop();G.hand.push(c);got.push(c)}if(G.co&&G.co.k=='fog')G.fog.push(...got.slice(0,2));return got}
+const card=(S,id)=>S.deck.find(c=>c.id==id);
+function classify(cs){const n={};cs.forEach(c=>n[c.r]=(n[c.r]||0)+1);const v=Object.values(n).sort((a,b)=>b-a),five=cs.length==5,fl=five&&cs.every(c=>c.s==cs[0].s),r=Object.keys(n).map(Number).sort((a,b)=>a-b),st=five&&r.length==5&&(r[4]-r[0]==4||r.join()=='2,3,4,5,14');
+return v[0]==5?'five':st&&fl?'sflush':v[0]==4?'four':v[0]==3&&v[1]==2?'full':fl?'flush':st?'straight':v[0]==3?'three':v[0]==2&&v[1]==2?'two':v[0]==2?'pair':'lone'}
+const level=(S,t)=>1+Math.floor(Math.sqrt((S.plays[t]||0)/3)),base=(S,t)=>{const l=level(S,t)-1,b=HANDS[t];return[b[1]+15*l,b[2]+l]};
+const armOn=G=>!(G.co&&G.co.k=='slack');
+const danger=(S,cards)=>{const g=cards.filter(c=>c.s==0).length,k=mateL(S,'gk'),b=mateL(S,'cb');return Math.max(.03,S.g.dang-linkSum(S,'dg')-g*(.05+(b?.01*(1+b):0))-(k?.04+.03*k:0))};
+function tally(S,cards){const G=S.g,type=classify(cards);let[h,m]=base(S,type);const st=G.co&&G.co.k;if(st=='cross')m=Math.max(1,m/2);
+const steps=[],cnt={};cards.forEach(c=>cnt[c.r]=(cnt[c.r]||0)+1);const x={S,G,cards,type,most:Math.max(...Object.values(cnt))};let coin=0;const h0=h,m0=m,sk=mateL(S,'skip'),ln=mateL(S,'len');
+const put=(e,crew,slot,tag)=>{if(!e)return;h+=e.h||0;m+=e.m||0;if(e.x)m*=e.x;coin+=e.coin||0;steps.push({crew,slot,e,h,m,tag})};
+cards.forEach((c,i)=>{if(st=='dark'&&c.s==G.co.suit){steps.push({slot:i,dead:1,h,m});return}
+const hi=armOn(G)&&G.arm==i;let t=1+(hi?1+(sk?1+(sk>>1):0):0)+(i==0&&ln?1+(ln>>1):0);
+while(t--){put({h:VAL(c.r)+c.h,m:c.m},null,i);team(S).forEach((a,j)=>{const f=SQ[a.k].c;f&&put(f(c,x,a.L),j,i)})}});
+if(G.nx&&G.nx.skill)put({h:G.nx.skill});if(!S.mode&&G.home&&!G.neutral&&S.gr.pitch)put({h:25*S.gr.pitch});
+const ks=links(S);ks.forEach(([g,n])=>{const L=LINK[g];if(L.e&&!L.e[n-2].x)put(L.e[n-2],null,null,L.n)});
+team(S).forEach((a,j)=>{const f=SQ[a.k].e;f&&put(f(x,a.L),j)});ks.forEach(([g,n])=>{const L=LINK[g];if(L.e&&L.e[n-2].x)put(L.e[n-2],null,null,L.n)});
+if(!S.mode){let b=.85+.003*S.mor;if(G.home&&!G.neutral)b+=.08*S.gr.stand;if(G.mid)b+=.12*S.gr.lights;if(Math.abs(b-1)>.004)put({x:b},null,null,'Morale and ground')}
+let total=Math.floor(h*m+1e-6);const half=st=='repeat'&&G.done.includes(type);if(half)total=Math.floor(total/2);
+return{type,h0,m0,h,m,steps,total,half,coin}}
+function attack(S,cards){const G=S.g,r=tally(S,cards),dg=danger(S,cards);S.coins+=r.coin;S.plays[r.type]=(S.plays[r.type]||0)+1;G.done.push(r.type);G.p+=r.total;S.best=Math.max(S.best,r.total);
+const span=90/(G.used+G.att),mn=()=>Math.min(G.et?120:90,1+Math.floor(G.et?91+rnd(28):(G.used+RAND())*span));r.goals=0;while(G.p>=cum(G.gf+1)*G.mark){G.gf++;r.goals++;const T=team(S),who=T.length?SQ[T[rnd(T.length)].k].n:'Trialist';S.top[who]=(S.top[who]||0)+1;G.ev.push([mn(),who])}
+r.dg=dg;r.against=RAND()<dg;if(r.against){G.ga++;G.ev.push([mn(),0])}
+G.used++;G.att--;G.hand=G.hand.filter(i=>!cards.some(c=>c.id==i));G.laid=[];G.arm=(G.arm+1)%5;return r}
+function makeSubs(S,ids){const G=S.g;G.subs--;G.subbed++;G.hand=G.hand.filter(i=>!ids.includes(i));G.laid=[];return draw(S)}
+/* returns null when more play is needed (extra time) */
+function whistle(S){const G=S.g;if(G.ko&&G.gf==G.ga){if(!G.et){G.et=1;G.att=1;draw(S);return null}G.pens=RAND()<.5?[5,4]:[3,4]}
+G.ev.sort((a,b)=>a[0]-b[0]);const w=G.pens?G.pens[0]>G.pens[1]:G.gf>G.ga,d=!G.pens&&G.gf==G.ga;S.unb=w||d?S.unb+1:0;
+const pay=(w?4:d?2:1)+(G.ga?0:1)+mateL(S,'treas')+linkSum(S,'pay')+(G.home&&!G.neutral?S.gr.tea:0)+(G.kd=='cup'&&w?2+(S.cup.r>>1)+Math.max(0,G.gap)*4+(S.cup.r==12?30:0):0);S.coins+=pay;S.mor=Math.max(0,Math.min(100,S.mor+Math.round((50-S.mor)*.1)+(w?4:d?0:-6)+(G.kd=='cup'&&w&&G.gap>0?6:0)+S.gr.dress));if(S.loan&&!--S.loan.left){S.loanOff=S.loan.k;S.loan=null}const sc=G.home?[G.gf,G.ga]:[G.ga,G.gf];S.last={op:G.op,home:G.home,gf:G.gf,ga:G.ga,ev:G.ev,pens:G.pens,pay,w,d,kd:G.kd,gap:G.gap,cr:S.cup.r,r:G.ko?-1:S.r};
+const cl=G.kd=='cup';if(cl){cupRound(S,S.last);if(S.cup.win==ME)S.trophies.push(`FA Cup ${S.season+1}`)}else if(S.po)advancePO(S,w);else{S.res.push(S.rounds[S.r].map(p=>p.includes(ME)?sc:simScore(S,...p)));S.r++}
+S.g=null;S.phase='hub';stock(S);if(!S.po)cupTick(S);if(!S.po&&!S.dil&&S.r>2&&RAND()<.16)dilemma(S);if(!S.po&&S.r>=S.rounds.length&&S.cup.r>12)finish(S);else if(S.po&&S.po.win)endSeason(S);return S.last}
+function finish(S){const d=DIV[S.tier],t=table(S).map(x=>x.c),s=t.slice(d.auto,d.auto+d.po);S.fin={pos:t.indexOf(ME)+1,order:t};
+if(!d.po){endSeason(S);return}
+S.po=d.po==6?{r:0,pairs:[[s[2],s[5]],[s[3],s[4]]],bye:[s[0],s[1]],log:[]}:{r:1,pairs:[[s[0],s[3]],[s[1],s[2]]],log:[]};runPO(S)}
+const ko=(S,[a,b],cup)=>{let[x,y]=simScore(S,a,b,cup);if(x==y)RAND()<.5?x++:y++;return[x,y]};
+function advancePO(S,won){const P=S.po,w=P.pairs.map(p=>{if(p.includes(ME)){const l=S.last;P.log.push([P.r,...p,l.home?l.gf:l.ga,l.home?l.ga:l.gf,l.pens?1:0]);return won?ME:p.find(c=>c!=ME)}const[x,y]=ko(S,p);P.log.push([P.r,...p,x,y,0]);return x>y?p[0]:p[1]});
+if(P.r==0)P.pairs=[[P.bye[0],w[1]],[P.bye[1],w[0]]];else if(P.r==1)P.pairs=[w];else{P.win=w[0];P.pairs=[]}P.r++;runPO(S)}
+function runPO(S){if(!S.po.win&&!S.po.pairs.some(p=>p.includes(ME)))advancePO(S);else if(S.po.win&&S.phase=='hub'&&!S.g)endSeason(S)}
+function endSeason(S){if(S.phase=='end')return;const d=DIV[S.tier],o=S.fin.order,pos=S.fin.pos,up=o.slice(0,S.tier<7?d.auto:0);if(S.po)up.push(S.po.win);
+S.fin.res=S.tier==7&&pos==1?'won':up.includes(ME)?'up':pos>o.length-d.down?(S.tier?'down':'safe'):'stay';S.fin.up=up;S.fin.down=o.slice(-d.down);S.fin.po=S.po;S.fin.prize=S.fin.res=='up'||S.fin.res=='won'?25:Math.max(5,18-pos);if(S.fin.res=='won'||pos==1)S.trophies.push(`${d.s} ${S.season+1}`);S.dil=null;S.phase='end'}
+function nextSeason(S){const T=S.tier,F=S.fin;S.coins+=F.prize;S.hist.push([S.season,T,F.pos,F.res]);
+const ups=[],downs=[];S.div.forEach((cl,t)=>{const d=DIV[t],o=t==T?F.order:[...cl].sort((a,b)=>S.rate[b]-S.rate[a]+(RAND()-.5)*.7);downs[t]=o.slice(-d.down);if(t==0&&downs[0].includes(ME))downs[0]=o.slice(-d.down-1).filter(c=>c!=ME);
+ups[t]=t==7?[]:t==T?F.up:[...o.slice(0,d.auto),o[d.auto+rnd(d.po)]]});
+const nw=S.div.map((cl,t)=>cl.filter(c=>!ups[t].includes(c)&&!downs[t].includes(c)));
+for(let t=0;t<8;t++)if(t<7)nw[t+1].push(...ups[t]);
+for(let t=7;t>0;t--){const lo=nw[t-1],room=ups[t-1].length,ds=shuf([...downs[t]]).sort((a,b)=>(b==ME)-(a==ME));lo.push(...ds.slice(0,room));S.pool[t].push(...ds.slice(room))}
+for(let t=0;t<8;t++){while(nw[t].length<S.div[t].length)nw[t].push(S.pool[t].shift());while(nw[t].length>S.div[t].length){const i=nw[t].findIndex(c=>c!=ME&&!ups[t-1]?.includes(c));S.pool[t].push(nw[t].splice(i,1)[0])}}
+S.pool[0].push(...downs[0]);S.div=nw;S.tier=nw.findIndex(x=>x.includes(ME));
+S.div.forEach((d,t)=>{const s=c=>(S.rate[c]??0)*.7+(ups[t-1]?.includes(c)?-.35:downs[t+1]?.includes(c)?.3:0)+(RAND()-.5)*.4;const o=d.map(c=>[c,s(c)]).sort((a,b)=>b[1]-a[1]);o.forEach(([c],i)=>S.rate[c]=.55-1.1*i/(d.length-1))});
+S.season++;S.fin=null;S.mor=Math.round((S.mor+50)/2);S.kids=[];for(let i=0;i<S.gr.acad;i++){const c={id:S.uid++,r:11+rnd(4),s:rnd(4),h:20,m:0};S.deck.push(c);S.kids.push(c.id)}startSeason(S);stock(S)}
+/* the assistant manager: plays a sensible hand, only uses subs when told to */
+function pick(S){const G=S.g,h=G.hand.map(i=>card(S,i));let b=null;for(let k=1;k<1<<h.length;k++){const c=[];for(let i=0;i<h.length;i++)if(k>>i&1)c.push(h[i]);if(c.length>5)continue;c.sort((a,b)=>a.r-b.r);const hi=c.pop();c.splice(Math.min(G.arm,c.length),0,hi);const t=tally(S,c).total,v=t*(1+.06*c.filter(x=>x.s==0).length);if(!b||v>b.v)b={v,t,o:c}}return b}
+function assist(S,subs){startMatch(S);const G=S.g;for(;;){while(G.att){const b=pick(S);if(subs&&G.subs&&b.t<G.mark*1.2){const cs=G.hand.map(i=>card(S,i)),by=[0,1,2,3].map(s=>cs.filter(c=>c.s==s)).sort((a,b)=>b.length-a.length);let keep=by[0].length>3?by[0]:cs.filter(c=>cs.filter(d=>d.r==c.r).length>1);if(!keep.length)keep=by[0];const t=cs.filter(c=>!keep.includes(c)).slice(0,5);if(t.length){makeSubs(S,t.map(c=>c.id));continue}}attack(S,b.o);if(G.att)draw(S)}const l=whistle(S);if(l)return l}}
+/* shop */
+const cap=S=>Math.min(5,2+(S.tier>>1)); /* stars allowed: more as you climb */
+function stock(S){S.shop={sq:shuf(Object.keys(SQ).filter(k=>!mateL(S,k))).slice(0,3),svc:shuf(Object.keys(SVC)).slice(0,2),job:S.shop&&S.shop.job,loan:null};const o=Object.keys(SQ).filter(k=>!mateL(S,k)&&!S.shop.sq.includes(k));if(!S.loan&&o.length){const k=o[rnd(o.length)];S.shop.loan={k,L:Math.min(5,cap(S)+1),$:5+2*S.tier}}}
+const svcCost=(S,k)=>SVC[k][2]+(S.buys[k]||0),hire=(S,k)=>{S.coins-=SQ[k].$;S.crew.push({k,L:1})},train=(S,a)=>{S.coins-=TRAIN[a.L];a.L++};
+/* dilemmas: c coins, m morale, nx next-match effects, p chance of a, otherwise b */
+const DIL=[
+{t:'Chippy at 2am',q:'Your best forward was seen outside the chip shop at 2am. In full kit.',o:[['Fine him',{c:4,m:-5}],['Ask what he ordered',{m:6,nx:{subs:-1}}]]},
+{t:'The canal incident',q:'The match balls have gone in the canal. All of them.',o:[['Buy new ones',{c:-4}],['Send the subs in after them',{p:.6,a:{m:7,say:'They got the lot, plus a bike.'},b:{nx:{subs:-1},say:'Two of them now have a cough.'}}]]},
+{t:'Pie sponsor',q:'A local butcher wants to put a giant pie on the front of the shirt.',o:[['Take the money',{c:8,m:-3}],['Only if the players get pies',{c:4,m:5}]]},
+{t:'Dressing-room DJ',q:'Two players are fighting over who picks the music before kick-off.',o:[['Let the skipper choose',{m:4}],['Ban music',{m:-4,nx:{dang:-.06}}],['Whale song',{p:.4,a:{m:12,say:'Nobody has ever been so relaxed.'},b:{m:-6,say:'It did not go down well.'}}]]},
+{t:'A scout in the stand',q:'A man in a long coat has been writing things down about your star player.',o:[['Offer him a cup of tea',{c:5}],['Tell the player',{p:.5,a:{nx:{skill:60},say:'He plays like a man possessed.'},b:{m:-4,say:'He has stopped passing.'}}]]},
+{t:'Waterlogged',q:'The pitch looks like a paddling pool. The referee is due in an hour.',o:[['All hands to the forks',{m:3,nx:{subs:-1}}],['Hire a pump',{c:-5,nx:{skill:30}}]]},
+{t:'The mascot has quit',q:'The mascot handed in the head and walked out. There is a home crowd to entertain.',o:[['Do it yourself',{m:9,nx:{dang:.05}}],['Pay someone',{c:-3,m:3}]]},
+{t:'Extra training',q:'The coach wants a session on Sunday morning.',o:[['Go ahead',{m:-5,nx:{skill:50}}],['Give them the day off',{m:6}]]},
+{t:'The raffle',q:'You won the meat raffle at your own ground. People are talking.',o:[['Give it back',{m:4}],['Barbecue for the squad',{m:8,c:-2}],['Say nothing',{c:3,m:-3}]]},
+{t:'Wrong kit',q:'The kit bag is full of last year\u2019s shirts, and somebody has shrunk them.',o:[['Wear them anyway',{m:5,nx:{dang:.05}}],['Borrow a set',{c:-3}]]},
+{t:'Local paper',q:'The paper wants a quote about your next opponents.',o:[['Be polite',{m:1}],['Call them lucky',{p:.5,a:{m:10,say:'The lads loved it.'},b:{nx:{dang:.08},say:'They have pinned it to their wall.'}}]]},
+{t:'Contract trouble',q:'A player says he has a better offer. It is from his uncle\u2019s carpet shop.',o:[['Match it',{c:-6,m:5}],['Wish him well',{p:.5,a:{m:2,say:'He was bluffing.'},b:{m:-7,say:'He has gone. The carpets are excellent.'}}]]},
+{t:'Groundsman\u2019s lines',q:'The penalty area is noticeably bigger than last week.',o:[['Have it repainted',{c:-2}],['It looks fine to me',{p:.6,a:{nx:{skill:60},say:'Nobody measured it.'},b:{c:-6,say:'Somebody measured it.'}}]]},
+{t:'Team bonding',q:'The players want a night out. The options are bowling or a curry.',o:[['Bowling',{c:-3,m:7}],['Curry',{p:.65,a:{c:-3,m:12,say:'Best night of the season.'},b:{c:-3,nx:{subs:-1},say:'Not everyone is well this morning.'}}]]},
+{t:'Dog on the pitch',q:'A dog has joined training. It is better than your left back.',o:[['Sign him as a good-luck charm',{m:8}],['Find the owner',{c:4}]]},
+{t:'Old boy returns',q:'A club legend offers to give the team talk. He is 81 and swears a lot.',o:[['Let him loose',{p:.7,a:{m:10,nx:{skill:40},say:'There was not a dry eye.'},b:{m:-3,say:'He talked for two hours about 1964.'}}],['Give him a seat in the stand',{m:3}]]}];
+function dilemma(S){let o=DIL.map((_,i)=>i).filter(i=>!S.dseen.includes(i));if(!o.length){S.dseen=[];o=DIL.map((_,i)=>i)}S.dil={i:o[rnd(o.length)]};S.dseen.push(S.dil.i)}
+function choose(S,j){let e=DIL[S.dil.i].o[j][1];if(e.p)e=RAND()<e.p?e.a:e.b;S.coins=Math.max(0,S.coins+(e.c||0));S.mor=Math.max(0,Math.min(100,S.mor+(e.m||0)));if(e.nx)S.nx={...e.nx};S.dil=null;return e}
+const say=e=>[e.c&&`${e.c>0?'+':'−'}${Math.abs(e.c)} coins`,e.m&&`${e.m>0?'+':'−'}${Math.abs(e.m)} morale`,e.nx&&e.nx.subs&&`${e.nx.subs>0?'one more':'one fewer'} sub next match`,e.nx&&e.nx.skill&&`+${e.nx.skill} skill per attack next match`,e.nx&&e.nx.dang&&`danger ${Math.abs(e.nx.dang*100)} points ${e.nx.dang>0?'higher':'lower'} next match`].filter(Boolean).join(', ');
+/* saves from the first version of the game */
+function upgrade(S){if(S.v==2&&!S.gr){Object.assign(S,extras());S.cup={r:0,in:true,ties:null,prev:[],log:[]};if(S.po||S.fin||S.r>=S.rounds.length)S.cup.r=13;else{while(S.cup.r<13&&cupDate(S,S.cup.r)<S.dates[S.r])S.cup.r++;if(S.phase=='hub')cupTick(S)}if(S.g)Object.assign(S.g,{kd:S.po?'po':'league',ko:!!S.po,gap:0,nx:{}});S.shop.loan=null}return S}
+/* one-off modes: a stand-in career that never touches the real one */
+const freshDeck=()=>{const d=[];for(let s=0;s<4;s++)for(let r=2;r<15;r++)d.push({id:s*13+r-2,r,s,h:0,m:0});return d};
+function oneOff(mode,seed,n,L){RAND=seeded(seed);const S={v:2,mode,seed,season:2026,tier:1+rnd(5),coins:5+rnd(10),deck:freshDeck(),plays:{},unb:rnd(6),best:0,top:{},...extras()};S.crew=shuf(Object.keys(SQ).filter(k=>mode=='daily'||!['cat','treas','gk','cb','kid','sub','stan'].includes(k))).slice(0,n).map(k=>({k,L:1+rnd(L)}));return S}
+function daily(key){const S=oneOff('daily',+key*7919,5,3),ops=DIV[S.tier].c.filter(c=>c!=ME),G=S.g={op:ops[rnd(ops.length)],home:rnd(2)==0,rt:0,co:rnd(3)?null:{k:Object.keys(COND)[rnd(7)],suit:rnd(4)},kd:'daily',nx:{},gap:0,p:0,gf:0,ga:0,used:0,subbed:0,done:[],laid:[],hand:[],fog:[],ev:[],att:4,subs:3+linkSum(S,'subs')+(mateL(S,'cat')?1+mateL(S,'cat'):0),size:8+(mateL(S,'kid')?1+(mateL(S,'kid')>>1):0),arm:rnd(5),mark:4000,dang:.35};if(G.co&&G.co.k=='calm')G.subs=1;if(G.co&&G.co.k=='rope')G.att=3;S.key=key;S.pile=shuf(S.deck.map(c=>c.id));S.phase='play';draw(S);G.mark=Math.max(800,Math.round(pick(S).t*1.1/100)*100);return S}
+function puzzle(i){const S=oneOff('set',PUZ[i]*104729+17,3,2+(i/10|0));S.pi=i;S.pile=shuf(S.deck.map(c=>c.id));S.g={op:DIV[Math.min(7,i>>2)].c[i%4+2],home:rnd(2)==0,rt:0,co:null,kd:'set',nx:{},gap:0,p:0,gf:0,ga:0,used:0,subbed:0,done:[],laid:[],hand:[],fog:[],ev:[],att:1,subs:0,size:8,arm:rnd(5),mark:1e12,dang:0};S.phase='play';draw(S);S.par=solve(S);RAND=Math.random;return S}
+/* best possible attack from a hand, trying every order */
+function solve(S){const h=S.g.hand.map(i=>card(S,i));let b=0,bo=null;const go=(p,u)=>{if(p.length){const t=tally(S,p).total;if(t>b){b=t;bo=[...p]}}if(p.length<5)for(let i=0;i<h.length;i++)if(!(u>>i&1)){p.push(h[i]);go(p,u|1<<i);p.pop()}};go([],0);S.sol=bo.map(c=>c.id);return b}
+const PUZ=[3,5,6,18,23,25,29,31,33,39,44,45,55,68,69,70,106,110,115,117,128,130,133,146,155,157,162,165,166,167];
+/*END*/
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='upthepyramid';
+let S=null,busy=false,fast=false,mute=false,sort='rank',fresh=[],reroll=2,tab='next',G=null,main=null,fv='league';
+let X={set:{},day:{}};try{X=JSON.parse(localStorage.getItem('upthepyramid-extra'))||X}catch(e){}const saveX=()=>{try{localStorage.setItem('upthepyramid-extra',JSON.stringify(X))}catch(e){}};
+const F=n=>n>=1e9?(n/1e9).toFixed(2)+'bn':n>=1e6?(n/1e6).toFixed(2)+'m':n>=1e5?Math.round(n/1e3)+'k':Math.round(n).toLocaleString('en-GB'),F1=n=>n>=1000?F(n):String(Math.round(n*10)/10);
+const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th'),dt=(t,o={weekday:'short',day:'numeric',month:'short'})=>new Date(t).toLocaleDateString('en-GB',{timeZone:'UTC',...o});
+const save=()=>{if(S&&S.mode)return;try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}};
+let ac;const tone=(f,d=.12,t='triangle',g=.12)=>{if(mute)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();const o=ac.createOscillator(),v=ac.createGain();o.type=t;o.frequency.value=f;v.gain.setValueAtTime(g,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+const roar=(d=1.4,g=.2)=>{if(mute||!ac)return;const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/a.length);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=700;f.Q.value=.6;v.gain.value=g;s.connect(f).connect(v).connect(ac.destination);s.start()};
+const PEN=[0,3,5,7,10],note=i=>196*2**((PEN[i%5]+12*Math.min(3,Math.floor(i/5)))/12),wait=ms=>new Promise(r=>setTimeout(r,fast?ms/5:ms));
+/* drawing */
+const K='stroke="#10231a" stroke-width="2.500" stroke-linejoin="round"';
+const HAT={sou:c=>`<path d="M12 24q20-9 40 0l5 7H8z" fill="${c}" ${K}/><path d="M18 24q2-16 14-16t14 16z" fill="${c}" ${K}/>`,cap:c=>`<path d="M16 22q-3-12 16-12t16 12z" fill="${c}" ${K}/><path d="M16 22h32l3 5H15z" fill="#10231a"/><circle cx="32" cy="17" r="3" fill="#f8b62d"/>`,beanie:c=>`<path d="M17 25q0-17 15-17t15 17z" fill="${c}" ${K}/><path d="M15 21h34v6H15z" fill="${c}" ${K}/>`,goggle:c=>`<path d="M17 24q0-15 15-15t15 15z" fill="${c}"/><circle cx="25" cy="21" r="6" fill="#9fe0dc" ${K}/><circle cx="39" cy="21" r="6" fill="#9fe0dc" ${K}/>`,bun:c=>`<circle cx="32" cy="8" r="6" fill="${c}" ${K}/><path d="M16 32q-2-20 16-20t16 20q-4-10-16-11t-16 11z" fill="${c}" ${K}/>`,wrap:c=>`<path d="M16 26q-1-17 16-17t16 17q-16-7-32 0z" fill="${c}" ${K}/><path d="M46 20l10-4-3 12z" fill="${c}" ${K}/>`,hood:c=>`<path d="M12 50V30Q12 7 32 7t20 23v20h-6V32q-2-14-14-14T18 32v18z" fill="${c}" ${K}/>`,witch:c=>`<path d="M8 25q24-8 48 0l-14-5L38 2 22 20z" fill="${c}" stroke="#7fae5a" stroke-width="2"/>`,top:c=>`<path d="M20 22V5h24v17z" fill="${c}" ${K}/><path d="M12 22h40v4H12z" fill="${c}" ${K}/>`,bald:()=>''};
+const man=([b,s,c,h,hc,bd],dx=0,z=1)=>`<g transform="translate(${dx} ${64-64*z}) scale(${z})"><path d="M6 66q2-18 26-18t26 18z" fill="${c}" ${K}/><path d="M17 26v12q0 14 15 14t15-14V26q0-13-15-13T17 26z" fill="${s}" ${K}/>${bd?`<path d="M17 34q15 7 30 0v6q-1 17-15 17T17 40z" fill="${bd}" ${K}/>`:'<path d="M27 43q5 4 10 0" fill="none" '+K+'/>'}<circle cx="26" cy="31" r="2.200" fill="#10231a"/><circle cx="38" cy="31" r="2.200" fill="#10231a"/>${HAT[h](hc)}</g>`;
+const CAT='<path d="M10 66c0-18 8-20 8-20l-3-26 11 8h12l11-8-3 26s8 2 8 20z" fill="#10231a"/><ellipse cx="25" cy="38" rx="4" ry="5" fill="#fcd36a"/><ellipse cx="39" cy="38" rx="4" ry="5" fill="#fcd36a"/><path d="M25 35v6M39 35v6M29 47l3 3 3-3" stroke="#10231a" stroke-width="2"/><path d="M29 46h6l-3 3z" fill="#f08a5d"/>';
+const P={boot:['#ffd21f','#f0c09a','crop','#7a3b1d'],glove:['#7cc4ee','#8a5636','cap','#d62828'],whis:['#f47b20','#d99b6c','wrap','#fff'],fan:['#d62828','#f6d0b0','beanie','#ffd21f'],box:['#ffd21f','#6d4128','crop','#1a1a1a'],kitman:['#7cc4ee','#f0c09a','cap','#17264f','#b9b2a4'],stan:['#f9a51a','#e8b58f','bald','','#8a4a1e'],skip:['#1d4fb8','#f0c9a8','crop','#b9b2a4','#c9c2b4'],hero:['#d62828','#a86a42','crop','#1a1a1a','#1a1a1a'],route:['#b7d96a','#f0c09a','bald',''],kid:['#ffd21f','#c98a5e','crop','#e98a3a'],treas:['#6a3fa0','#f0c09a','top','#1a1a1a'],rec:['#f47b20','#5a3a28','wrap','#ffd21f'],sun:['#b7d96a','#f6d0b0','bald','','#d98a3a'],intl:['#7a1f3d','#d99b6c','crop','#55606a'],chair:['#d62828','#f0c9a8','top','#6a3fa0','#fff'],sue:['#7cc4ee','#f6d0b0','bun','#d9d2c4'],sub:['#6a3fa0','#8a5636','beanie','#f47b20'],len:['#1d4fb8','#f0c09a','crop','#d62828'],seven:['#ffd21f','#d99b6c','wrap','#d62828'],away:['#17264f','#f0c09a','beanie','#7cc4ee','#7a3b1d'],twelve:['#d62828','#a86a42','beanie','#fff'],gk:['#f9a51a','#e8b58f','cap','#1a1a1a','#1a1a1a'],cb:['#7cc4ee','#d99b6c','bald','']};
+const COAT={kitman:'#55606a',treas:'#17264f',chair:'#1a1a1a',glove:'#f9a51a',gk:'#ffd21f',sue:'#6a3fa0',away:'#7a1f3d',fan:'#17264f'};
+HAT.crop=c=>`<path d="M15 28q-2-19 17-19t17 19l-5-7q-12 3-24 0z" fill="${c}" ${K}/>`;
+const face=k=>{const c=KIT[ME][0],T=['','#f0c09a',c,'crop','#8a3f1c'];return`<svg viewBox="0 0 64 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-40-40h150v150H-40z" fill="${k=='twins'?'#f47b20':k=='cat'?'#d62828':P[k][0]}"/>${k=='twins'?man(T,-7,.72)+man(T,26,.72):k=='cat'?CAT:man(['',P[k][1],COAT[k]||c,P[k][2],P[k][3],P[k][4]])}</svg>`};
+const shirt=(n,z=64)=>{const[a,b]=KIT[n]||['#fff','#1a1a1a'];return`<svg viewBox="0 0 64 60" width="${z}" height="${z}" aria-hidden="true"><path d="M22 4L4 13l6 17 8-3v29h28V27l8 3 6-17L42 4q-10 9-20 0z" fill="${a}" ${K}/><path d="M4 13l6 17 6-2.300L10.500 10zM60 13l-6 17-6-2.300L53.500 10z" fill="${b}" ${K}/><path d="M22 4q10 9 20 0l3 1.500q-13 13-26 0z" fill="${b}" stroke="#10231a" stroke-width="1.500"/></svg>`};
+const runner=()=>{const c=KIT[ME][0];return`<svg viewBox="0 0 66 84"><path d="M26 50l-12 16-9-3M34 50l4 16 12 8" fill="none" stroke="#10231a" stroke-width="10" stroke-linecap="round"/><path d="M26 50l-10 13M34 50l3 14" stroke="#f0c09a" stroke-width="6"/><path d="M19 24L8 36M39 26l12 6" stroke="#10231a" stroke-width="10" stroke-linecap="round"/><path d="M19 24L8 36M39 26l12 6" stroke="#f0c09a" stroke-width="5.500" stroke-linecap="round"/><path d="M18 19h22l1 26H20z" fill="${c}" ${K}/><path d="M19 43h23l2 11H18z" fill="#fff" ${K}/><circle cx="33" cy="11" r="9" fill="#f0c09a" ${K}/><path d="M24 11q0-10 10-10 8 0 8 6-10-1-13 2z" fill="#7a3b1d" ${K}/><use href="#ball" x="48" y="66" width="18" height="18"/></svg>`};
+/* the ground grows with the division */
+const ground=(t,home=true,op,gr={stand:0,tea:0,lights:0,pitch:0})=>{const[a,b]=KIT[home?ME:op],h2=t+gr.stand*.8,top=196-h2*15,rows=1+h2;let o='<path d="M0 0h400v330H0z" fill="#8fd3f4"/><path d="M40 70q12-22 36-12 14-20 36 0 22-4 20 14H34zM270 48q10-18 30-10 14-14 30 2 18 0 16 12h-80z" fill="#fff"/>';
+if(t<3)o+='<path d="M0 190q40-34 90-22 50-36 110-8 60-26 100 4 60-20 100 6v60H0z" fill="#4f9d5a"/>';if(t<2)o+='<path d="M318 192v-46l10-26 10 26v46z" fill="#c9b08a" stroke="#10231a" stroke-width="2.500"/>';
+const x0=t<3?90-t*30:0,w=t<3?220+t*60:400;o+=`<path d="M${x0} ${top}h${w}v${214-top}H${x0}z" fill="${t<1?'#c9c2b4':'#3a4f45'}" stroke="#10231a" stroke-width="3"/>`;
+for(let r=0;r<rows*1.35;r++)for(let x=x0+8;x<x0+w-4;x+=11){const h=(x*7+r*13+(x*r)%5)%7;if(h2<1&&h>3)continue;const y=208-r*11;if(y<top+16)break;o+=`<path d="M${(x-4).toFixed(0)} ${y+6}q4-8 8 0z" fill="${h%3?a:b}"/><circle cx="${x.toFixed(0)}" cy="${y}" r="3" fill="${['#f0c09a','#a86a42','#f6d0b0'][h%3]}"/>`}
+o+=`<path d="M${x0-8} ${top}l14-16h${w-12}l14 16z" fill="${a}" stroke="#10231a" stroke-width="3"/>`;
+if(gr.tea)o+=`<path d="M12 ${214-26-gr.tea*4}h${40+gr.tea*12}v${26+gr.tea*4}h-${40+gr.tea*12}z" fill="#ffd21f" stroke="#10231a" stroke-width="3"/><path d="M20 ${220-20-gr.tea*4}h${24+gr.tea*12}v10h-${24+gr.tea*12}z" fill="#fff" stroke="#10231a" stroke-width="2"/><path d="M8 ${214-26-gr.tea*4}h${48+gr.tea*12}l-6-10h-${36+gr.tea*12}z" fill="#d62828" stroke="#10231a" stroke-width="3"/>`;if(t>1||gr.lights)for(const x of(gr.lights>1?[34,140,260,366]:[34,366]))o+=`<path d="M${x} 214V${top-52}" stroke="#10231a" stroke-width="5"/><path d="M${x-18} ${top-70}h36v22h-36z" fill="#fff6c2" stroke="#10231a" stroke-width="3"/>`;
+o+='<path d="M0 214h400v116H0z" fill="#26a457"/>';for(let i=0;i<4;i++)o+=`<path d="M${i*110-20} 214h55l-22 116h-62z" fill="#1c914a"/>`;
+return o+'<path d="M0 214h400v11H0z" fill="#fff" stroke="#10231a" stroke-width="2.500"/><path d="M0 226h400" stroke="#fff" stroke-width="3"/>'};
+$('tart').innerHTML=`<g transform="translate(0 110)">${ground(3)}</g><g transform="translate(62 206) scale(2.300)">${runner().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`;
+const coinS='<svg width="20" height="20" style="vertical-align:-4px"><use href="#coin"/></svg>',pill=()=>`<div class="pill"><svg><use href="#coin"/></svg>${S.coins}</div>`,sv=s=>`<svg class="s" viewBox="0 0 24 24"><use href="#s${s}"/></svg>`;
+const cardH=(c,o={})=>o.back?`<button class="card back ${o.cl||''}" data-c="${c.id}" aria-label="Face-down card" style="${o.st||''}"></button>`:`<button class="card c${c.s} ${o.cl||''}" data-c="${c.id}" aria-label="${RN(c.r)} of ${SUIT[c.s]}" style="${o.st||''}"><span class="r">${RN(c.r)}</span>${sv(c.s)}<svg class="m" viewBox="0 0 24 24"><use href="#s${c.s}"/></svg>${c.h||c.m?`<em>+${c.h||''}${c.h&&c.m?'/':''}${c.m||''}</em>`:''}</button>`;
+const mateH=(a,i)=>`<button class="mate ${a.left?'loan':''}" data-m="${i}" aria-label="${SQ[a.k].n}, ${a.L} star: ${SQ[a.k].d(a.L)}">${face(a.k)}<i>${a.L}★${a.left?' '+a.left:''}</i></button>`,five=()=>team(S).map(mateH).join('')+'<div class="berth"></div>'.repeat(5-S.crew.length);
+const show=i=>['title','hub','play'].forEach(x=>$(x).classList.toggle('on',x==i)),sheet=h=>{$('over').innerHTML=`<div class="sheet" role="dialog">${h}</div>`;$('over').classList.add('on')},shut=()=>$('over').classList.remove('on');
+const all=(r,s,f)=>r.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
+const tag=k=>{const g=linkOf(k);return g?`<small class="lk">${LINK[g].n}</small>`:''},cupName=r=>`FA Cup ${CUP[r][0].toLowerCase()}`;
+const RND=['Play-off quarter-final','Play-off semi-final','Play-off final'];
+/* hub */
+function hub(){show('hub');const d=DIV[S.tier],pos=S.res.length?ord(place(S)):'New season';
+$('hh').innerHTML=`${shirt(ME,50)}<div><b>${ME}</b><span>${d.s}, ${pos}<br>${S.season}/${(S.season+1)%100}</span></div>${pill()}`;
+$('tabs').innerHTML=[['next','Match'],['fix','Fixtures'],['tab','Table'],['sq','Squad'],['gr','Ground']].map(([k,n])=>`<button class="${tab==k?'on':''}" data-t="${k}">${n}</button>`).join('');all($('tabs'),'button',b=>{tab=b.dataset.t;hub();$('pane').scrollTop=0;if(tab=='fix')$('pane').querySelector('.nx')?.scrollIntoView({block:'center'})});
+$('pane').innerHTML={next:pNext,fix:pFix,tab:pTab,sq:pSq,gr:pGr}[tab]();bind();if(S.dil&&S.phase=='hub'&&!$('over').classList.contains('on'))askDil()}
+function pNext(){const f=nextFix(S);const op=f[0]==ME?f[1]:f[0],T=table(S),pl=T.findIndex(x=>x.c==op)+1,kd=kind(S),cup=kd=='cup',co=kd=='league'&&S.cond[S.r],n=S.rounds.length,ot=tierOf(S,op),neu=cup?S.cup.r>10:S.po&&S.po.r==2;
+return`<div class="tie"><small>${cup?`${cupName(S.cup.r)}<br>${dt(cupDate(S,S.cup.r),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`:S.po?RND[S.po.r]:`${dt(S.dates[S.r],{weekday:'long',day:'numeric',month:'long',year:'numeric'})}<br>Match ${S.r+1} of ${n}`}</small><div class="v"><div>${shirt(f[0],84)}<b>${f[0]}</b></div><i>v</i><div>${shirt(f[1],84)}<b>${f[1]}</b></div></div><small>${neu?'Neutral ground':f[0]==ME?'At home':'Away'}${cup?`. They play in ${DIV[ot].s}`:S.res.length?`. They are ${ord(pl)}`:''}</small></div>
+${cup&&ot>S.tier?`<div class="note">Giant-killing chance. They are ${ot-S.tier} division${ot-S.tier>1?'s':''} above you, so a win pays ${(ot-S.tier)*4} extra coins.</div>`:''}
+<div class="mor"><b>Morale ${S.mor}</b><div><i style="width:${S.mor}%"></i></div></div>
+${co?`<div class="note">${COND[co.k][0]}. ${COND[co.k][1]}${co.k=='dark'?SUIT[co.suit]+'.':''}</div>`:''}
+<button class="btn go" id="go" style="min-height:58px;font-size:19px">Play match</button>
+<div class="row"><button class="btn" id="a1">Assistant takes it<small>one match</small></button>${S.po||cup?'':`<button class="btn" id="a5">Assistant takes<small>next ${Math.min(5,n-S.r)}</small></button>`}</div>
+${S.last?`<div><b>Last match:</b> ${resLine(S.last)}<div class="form" style="margin-top:8px">${form(6)}</div></div>`:`<p>Beat the clubs around you, finish top or win the play-offs, and you go up. ${ME} start with a bare squad, so look in the Squad tab first.</p>`}
+<div class="row"><button class="btn" id="dd">Daily challenge</button><button class="btn" id="sp">Set pieces</button></div>
+<div class="row"><button class="btn" id="hp">How to play</button><button class="btn" id="mn">Club options</button></div>`}
+const resLine=l=>`${l.home?ME:l.op} ${l.home?l.gf:l.ga}–${l.home?l.ga:l.gf} ${l.home?l.op:ME}${l.pens?` (${l.pens[0]}–${l.pens[1]} on pens)`:''}`;
+const mine=r=>{const i=S.rounds[r].findIndex(p=>p.includes(ME)),p=S.rounds[r][i],h=p[0]==ME,s=S.res[r]&&S.res[r][i];return{h,op:h?p[1]:p[0],s,w:s?(s[0]==s[1]?'D':(s[0]>s[1])==h?'W':'L'):''}};
+const form=n=>S.res.map((_,r)=>mine(r).w).slice(-n).map(w=>`<i class="${w}">${w}</i>`).join('');
+function pFix(){const C=S.cup,sg=`<div class="row seg"><button class="btn ${fv=='league'?'go':''}" data-v="league">League</button><button class="btn ${fv=='cup'?'go':''}" data-v="cup">FA Cup</button></div>`;if(fv=='cup'){const D=C.done||[],big=D.length>1;return sg+`<div class="note">${C.win==ME?'You won the FA Cup!':C.win?`${C.win} won the cup.`:!C.in?'You are out. The cup carries on without you.':C.r<ENTRY[S.tier]?`You come in at the ${CUP[ENTRY[S.tier]][0].toLowerCase()} on ${dt(cupDate(S,ENTRY[S.tier]))}.`:`Still in. ${CUP[C.r][0]}: ${dt(cupDate(S,C.r))}.`}</div>${C.log.length?`<h2 style="font-size:22px">Your run</h2><div>${C.log.map(([r,a,b,x,y,p,w])=>`<p style="font-weight:700;margin:12px 0 4px">${CUP[r][0]}${p?`, ${w==ME?'won':'lost'} on penalties`:''}</p>${line(a,b,x,y)}`).join('')}</div>`:''}${big?`<h2 style="font-size:22px">${CUP[C.doneR][0]} results</h2><div>${D.map(m=>line(m[0],m[1],m[2],m[3])).join('')}</div>`:C.r<4&&!C.win?'<p>The full draw appears from the third qualifying round.</p>':''}`}return sg+`<p style="font-weight:700">${DIV[S.tier].n}. Tap a date to see every match that day.</p><div>${S.rounds.map((_,r)=>{const m=mine(r);return`<button class="fx ${r==S.r&&!S.po?'nx':''}" data-r="${r}"><time>${dt(S.dates[r],{day:'numeric',month:'short'})}</time>${shirt(m.op,24)}<span>${m.op} (${m.h?'H':'A'})</span><s>${m.s?`${m.w} ${m.s[0]}–${m.s[1]}`:new Date(S.dates[r]).getUTCDay()==6?'15:00':'19:45'}</s></button>`}).join('')}</div>`}
+const line=(a,b,x,y)=>`<div class="res ${a==ME||b==ME?'me':''}"><span>${a}</span><i>${x}–${y}</i><span>${b}</span></div>`;
+function pGr(){return`<div class="gview"><svg viewBox="0 60 400 210" aria-hidden="true">${ground(S.tier,true,ME,S.gr)}</svg></div>${Object.keys(GR).map(k=>{const l=S.gr[k],[n,d]=GR[k];return`<div class="offer"><div class="svc" aria-label="Level ${l} of 3">${l}/3</div><div><b>${n}</b><small>${l?`Now: ${d(l)}. `:''}${l<3?`Next: ${d(l+1)}`:'Finished'}</small></div>${l<3?`<button class="btn" data-g="${k}" aria-label="Build ${n} for ${grCost(S,k)} coins" ${S.coins<grCost(S,k)?'disabled':''}>${grCost(S,k)} ${coinS}</button>`:'<b>Done</b>'}</div>`}).join('')}<p>Improvements last for your whole career.</p>`}
+function pTab(){const d=DIV[S.tier],T=table(S),n=T.length;return`<h2 style="font-size:22px">${d.n}</h2><table class="tb"><thead><tr><th></th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead><tbody>${T.map((x,i)=>`<tr class="${i<d.auto?'up':i<d.auto+d.po?'po':i>=n-d.down?'dn':''} ${x.c==ME?'me':''}"><td>${i+1}</td><td>${x.c}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.f-x.a>0?'+':''}${x.f-x.a}</td><td>${x.pts}</td></tr>`).join('')}</tbody></table><div class="key"><span><i style="background:var(--grn)"></i>${S.tier==7?'Champions':'Promoted'}</span>${d.po?'<span><i style="background:#1d4fb8"></i>Play-offs</span>':''}<span><i style="background:var(--red)"></i>Relegated</span></div>`}
+function pSq(){const dis=c=>S.coins<c?'disabled':'';return`<b>Your squad, ${S.crew.length} of 5${S.crew.length?'. Tap to train, move or sell':''}</b><div class="five ${S.loan?'six':''}">${five()}</div>${S.loan?`<p>On loan: ${SQ[S.loan.k].n}, ${S.loan.left} match${S.loan.left>1?'es':''} left.</p>`:''}<h2 style="font-size:22px">Links</h2><div>${Object.keys(LINK).map(g=>{const L=LINK[g],n=team(S).filter(a=>L.k.includes(a.k)).length;return`<div class="lnk ${n>1?'on':''}"><b>${L.n} ${Math.min(3,n)}/3</b><span>${n>1?L.d[Math.min(3,n)-2]:'2: '+L.d[0].toLowerCase()+'. 3: '+L.d[1].toLowerCase()}</span></div>`}).join('')}</div><h2 style="font-size:22px">Transfer market</h2>
+${S.shop.sq.map((k,i)=>`<div class="offer"><div class="mate">${face(k)}</div><div><b>${SQ[k].n}</b><small>${SQ[k].d(1)}</small>${tag(k)}</div><button class="btn" data-h="${i}" aria-label="Sign ${SQ[k].n} for ${SQ[k].$} coins" ${S.crew.length>4?'disabled':dis(SQ[k].$)}>${SQ[k].$} ${coinS}</button></div>`).join('')}
+${S.shop.loan?`<h2 style="font-size:22px">Loan player</h2><div class="offer"><div class="mate">${face(S.shop.loan.k)}<i>${S.shop.loan.L}★</i></div><div><b>${SQ[S.shop.loan.k].n}, five matches</b><small>${SQ[S.shop.loan.k].d(S.shop.loan.L)}. Joins as an extra sixth man</small>${tag(S.shop.loan.k)}</div><button class="btn" id="ln" aria-label="Take on loan for ${S.shop.loan.$} coins" ${dis(S.shop.loan.$)}>${S.shop.loan.$} ${coinS}</button></div>`:''}
+<h2 style="font-size:22px">Training ground</h2>${S.shop.svc.map((k,i)=>`<div class="offer"><div class="svc">${{gild:'+30',salt:'+4',twin:'×2',sink:'−2',dye:'A=B'}[k]}</div><div><b>${SVC[k][0]}</b><small>${SVC[k][1]}</small></div><button class="btn" data-s="${i}" aria-label="${SVC[k][0]} for ${svcCost(S,k)} coins" ${dis(svcCost(S,k))}>${svcCost(S,k)} ${coinS}</button></div>`).join('')}
+<button class="btn" id="rr" ${dis(reroll)}>New names, ${reroll} ${coinS}</button><p>Names change for free after every match. Training ground prices creep up each time you use them.</p>`}
+function bind(){const p=$('pane');if($('go'))$('go').onclick=()=>{startMatch(S);fresh=[...S.g.hand];save();kick()};
+if($('a1'))$('a1').onclick=()=>{const l=assist(S);reroll=2;save();ft(l)};if($('a5'))$('a5').onclick=()=>{const o=[];for(let i=0;i<5&&S.phase=='hub'&&!S.po&&kind(S)=='league'&&!S.dil;i++)o.push(resLine(assist(S))+(S.last.w?' W':S.last.d?' D':' L'));reroll=2;save();sheet(`<h2>Results</h2>${o.map(x=>`<p style="font-weight:700">${x}</p>`).join('')}<p>${S.fin?`Final position: ${ord(S.fin.pos)}`:`Now ${ord(place(S))} in ${DIV[S.tier].s}`}.</p><button class="btn go" id="cl">Continue</button>`);$('cl').onclick=onward};
+if($('hp'))$('hp').onclick=()=>{sheet(`<h2>How to play</h2>${RULES}${RULES2}<button class="btn go" id="cl">Got it</button>`);$('cl').onclick=shut};if($('mn'))$('mn').onclick=menu;
+all(p,'[data-r]',b=>day(+b.dataset.r));all(p,'[data-v]',b=>{fv=b.dataset.v;hub()});all(p,'[data-g]',b=>{const k=b.dataset.g;S.coins-=grCost(S,k);S.gr[k]++;tone(392,.3);roar(1,.12);save();hub()});if($('ln'))$('ln').onclick=()=>{const l=S.shop.loan;S.coins-=l.$;S.loan={k:l.k,L:l.L,left:5};S.shop.loan=null;S.shop.sq=S.shop.sq.filter(k=>k!=l.k);tone(440,.2);save();hub()};if($('dd'))$('dd').onclick=dayMenu;if($('sp'))$('sp').onclick=setMenu;all(p,'.five .mate',b=>mate(+b.dataset.m));
+all(p,'[data-h]',b=>{hire(S,S.shop.sq.splice(+b.dataset.h,1)[0]);tone(440,.2);save();hub()});
+all(p,'[data-s]',b=>{const k=S.shop.svc.splice(+b.dataset.s,1)[0];S.coins-=svcCost(S,k);S.buys[k]=(S.buys[k]||0)+1;S.shop.job={k,ids:shuf(S.deck.map(c=>c.id)).slice(0,10)};save();service()});
+if($('rr'))$('rr').onclick=()=>{S.coins-=reroll++;stock(S);save();hub()}}
+function day(r){sheet(`<h2>${dt(S.dates[r],{weekday:'long',day:'numeric',month:'long'})}</h2><div>${S.rounds[r].map((p,i)=>`<div class="res ${p.includes(ME)?'me':''}"><span>${p[0]}</span><i>${S.res[r]?S.res[r][i].join('–'):'v'}</i><span>${p[1]}</span></div>`).join('')}</div><button class="btn go" id="cl">Close</button>`);$('cl').onclick=shut}
+function service(){const{k,ids}=S.shop.job,need=/sink|dye/.test(k)?2:1,sel=[],cs=ids.map(i=>card(S,i)).filter(Boolean).sort((a,b)=>b.r-a.r);
+sheet(`<h2>${SVC[k][0]}</h2><p>${SVC[k][1]}. Choose ${need==2?'two':'one'}.</p><div class="pick">${cs.map(c=>cardH(c)).join('')}</div><button class="btn go" id="ok" disabled>Done</button>`);
+all($('over'),'.card',b=>{const id=+b.dataset.c,i=sel.indexOf(id);if(i>=0)sel.splice(i,1);else{if(sel.length==need)sel.pop();sel.push(id)}$('over').querySelectorAll('.card').forEach(x=>x.style.cssText=sel.includes(+x.dataset.c)?'transform:translateY(-6px);box-shadow:0 0 0 4px var(--red)':'');$('ok').disabled=sel.length<need});
+$('ok').onclick=()=>{const a=card(S,sel[0]);if(k=='gild')a.h+=30;if(k=='salt')a.m+=4;if(k=='twin')S.deck.push({...a,id:S.uid++});if(k=='sink')S.deck=S.deck.filter(c=>!sel.includes(c.id));if(k=='dye')card(S,sel[1]).s=a.s;S.shop.job=null;tone(520,.25);save();shut();hub()}}
+function mate(i){const a=team(S)[i],c=SQ[a.k];if(S.mode||a.left){sheet(`<div class="offer" style="grid-template-columns:60px 1fr"><div class="mate">${face(a.k)}</div><div><b>${c.n}, ${a.L} star${a.L>1?'s':''}</b><small>${c.d(a.L)}</small>${tag(a.k)}</div></div>${a.left?`<p>On loan for ${a.left} more match${a.left>1?'es':''}.</p>`:''}<button class="btn go" id="cl">Back</button>`);$('cl').onclick=shut;return}
+const live=S.phase=='play',bk=()=>{save();shut();live?render():hub()},pr=Math.floor(c.$/2)+a.L*4-4,mx=cap(S);
+sheet(`<div class="offer" style="grid-template-columns:60px 1fr"><div class="mate">${face(a.k)}</div><div><b>${c.n}, ${a.L} star${a.L>1?'s':''}</b><small>${c.d(a.L)}</small>${tag(a.k)}</div></div>${live?'':a.L<mx?`<button class="btn go" id="tr" ${S.coins<TRAIN[a.L]?'disabled':''}>Train to ${a.L+1} stars, ${TRAIN[a.L]} ${coinS}<small>${c.d(a.L+1)}</small></button>`:`<p><b>${a.L==5?'Fully trained.':'Climb higher in the pyramid to train them further.'}</b></p>`}<p>The squad acts from left to right, so put anyone who multiplies belief last.</p><div class="row"><button class="btn" id="ml" ${i?'':'disabled'}>Move left</button><button class="btn" id="mr" ${i<S.crew.length-1?'':'disabled'}>Move right</button></div><div class="row">${live?'':`<button class="btn" id="fire">Sell for ${pr} ${coinS}</button>`}<button class="btn" id="cl">Back</button></div>`);
+const mv=d=>{[S.crew[i],S.crew[i+d]]=[S.crew[i+d],S.crew[i]];mate(i+d)};$('ml').onclick=()=>mv(-1);$('mr').onclick=()=>mv(1);$('cl').onclick=bk;if($('fire'))$('fire').onclick=()=>{S.crew.splice(i,1);S.coins+=pr;bk()};if($('tr'))$('tr').onclick=()=>{train(S,a);tone(523,.3);save();mate(i)}}
+/* match */
+function kick(){show('play');shut();G=S.g;$('ground').innerHTML=G.neutral?ground(7):ground(G.home?S.tier:S.mode?S.tier:G.ot??S.tier,G.home,G.op,G.home&&!S.mode?S.gr:undefined);$('crew').classList.toggle('six',!!S.loan);$('run').innerHTML=runner();render()}
+const frac=()=>{const a=cum(G.gf)*G.mark,b=cum(G.gf+1)*G.mark;return Math.max(0,Math.min(1,(G.p-a)/(b-a)))};
+function top(g=[G.gf,G.ga]){const s=G.home?g:[g[1],g[0]];$('top').innerHTML=`<div id="sc">${G.home?ME:G.op} ${s[0]}–${s[1]} ${G.home?G.op:ME}<span>${S.mode=='daily'?'Daily challenge':S.mode?`Set piece ${S.pi+1} of ${PUZ.length}`:G.et?'Extra time':G.kd=='cup'?cupName(G.cr):G.kd=='po'?RND[G.cr]:DIV[S.tier].s}</span></div><button class="ico" id="menu" aria-label="Hands and rules">?</button>`;$('menu').onclick=()=>!busy&&menu()}
+function board(t,s,n){$('board').innerHTML=`<div><div class="t">${t}</div><small>${s}</small></div><div class="n">${n||''}</div>`}
+const place2=f=>$('run').style.left=`calc(${f*100}% - ${f*112}px + 4px)`,shout=t=>$('shout').innerHTML=t?`<span>${t}</span>`:'';
+function render(){G=S.g;top();$('crew').innerHTML=five();all($('crew'),'.mate',b=>!busy&&mate(+b.dataset.m));place2(frac());
+const cs=G.laid.map(i=>card(S,i)),co=G.co&&G.co.k,dg=Math.round(danger(S,cs)*100);
+$('slots').innerHTML=[0,1,2,3,4].map(i=>{const ar=armOn(G)&&G.arm==i;return`<div class="slot ${ar?'arm':''}">${ar?'Captain: scores twice':''}${cs[i]?cardH(cs[i]):''}</div>`}).join('');all($('slots'),'.card',b=>tap(+b.dataset.c));
+const h=G.hand.filter(i=>!G.laid.includes(i)).map(i=>card(S,i)).sort((a,b)=>sort=='rank'?b.r-a.r||a.s-b.s:a.s-b.s||b.r-a.r),W=$('hand').clientWidth||340,st=Math.min(76,(W-70)/Math.max(1,h.length-1));
+$('hand').innerHTML=h.map((c,i)=>cardH(c,{back:G.fog.includes(c.id),cl:fresh.includes(c.id)?'in':'',st:`margin-left:${i?st-70:0}px;animation-delay:${i*35}ms`})).join('');fresh=[];all($('hand'),'.card',b=>tap(+b.dataset.c));
+const need=Math.max(0,cum(G.gf+1)*G.mark-G.p);
+if(cs.length){const t=classify(cs),b=base(S,t);if(co=='cross')b[1]=Math.max(1,b[1]/2);board(HANDS[t][0],S.mode=='set'?`Beat ${F(S.par*.6)} for one star`:`Danger ${dg}%${co=='repeat'&&G.done.includes(t)?'. Repeat: half score':''}`,`${b[0]} × ${F1(b[1])}`)}
+else if(S.mode=='set')board('One attack',`Best possible: ${F(S.par)}`,F(S.par));else board(co?COND[co][0]:`${F(need)} for the next goal`,co?COND[co][1]+(co=='dark'?SUIT[G.co.suit]+'.':''):`Danger ${dg}%. Gloves bring it down`,co?F(need):'');
+$('acts').innerHTML=`<button class="btn" id="thr" ${!cs.length||!G.subs?'disabled':''}>Sub off<small>${G.subs} left</small></button><button class="btn" id="srt" aria-label="Sort hand">Sort<small>${sort}</small></button><button class="btn go" id="cst" ${cs.length?'':'disabled'}>Attack<small>${G.att} left</small></button>`;
+$('srt').onclick=()=>{if(busy)return;sort=sort=='rank'?'suit':'rank';render()};$('cst').onclick=go;$('thr').onclick=()=>{if(busy)return;fresh=makeSubs(S,[...G.laid]);tone(150,.2,'sine');save();render()}}
+function tap(id){if(busy)return;const i=G.laid.indexOf(id);if(i>=0)G.laid.splice(i,1);else if(G.laid.length<5){G.laid.push(id);G.fog=G.fog.filter(x=>x!=id)}else return;tone(i>=0?220:330,.06);render()}
+function pop(el,t){if(!el)return;el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');el.querySelectorAll('.pop').forEach(p=>p.remove());const p=document.createElement('span');p.className='pop';p.textContent=t;el.append(p);setTimeout(()=>p.remove(),600)}
+const eff=(e,sh)=>[e.h&&'+'+e.h+(sh?'':' skill'),e.m&&(e.h?'':'+')+(e.h?'+':'')+e.m+(sh?'':' belief'),e.x&&'×'+Math.round(e.x*100)/100,e.coin&&'+'+e.coin+' coin'].filter(Boolean).slice(0,2).join(' ');
+async function go(){if(busy||!G.laid.length)return;busy=true;fast=false;const cs=G.laid.map(i=>card(S,i)),ty=classify(cs),lv=level(S,ty),g0=[G.gf,G.ga],f0=frac(),r=attack(S,cs);let more=null,out=null;
+if(G.att)more=draw(S);else if(!S.mode){const g=S.g;out=whistle(S);if(!out)more=[...g.hand]}save();
+const nm=HANDS[r.type][0],sl=[...document.querySelectorAll('.slot')],mt=()=>[...document.querySelectorAll('#crew .mate')];$('acts').querySelectorAll('button').forEach(b=>b.disabled=true);
+board(nm,'Tap the pitch to hurry',`${F(r.h0)} × ${F1(r.m0)}`);await wait(260);let i=0;
+for(const s of r.steps){if(s.dead){pop(sl[s.slot],'nothing');tone(90,.15,'square',.05)}else{const c=s.crew!=null;pop(c?mt()[s.crew]:sl[s.slot],eff(s.e,c&&s.e.h&&s.e.m));tone(note(i++),.16)}board(nm,s.tag||'Tap the pitch to hurry',`${F(s.h)} × ${F1(s.m)}`);await wait(s.tag?320:Math.max(70,250-i*10))}
+board(nm,r.half?'Worked out: halved':'Attack worth',F(r.total));if(S.mode=='set'){await wait(500);busy=false;return setEnd(r.total)}$('run').classList.add('go');await wait(200);
+for(let k=1;k<=r.goals;k++){place2(1);await wait(520);$('goal').classList.add('hit');shout(['GOAL!','ANOTHER!','AND AGAIN!'][Math.min(2,k-1)]);roar();[392,523,659].forEach((f,j)=>setTimeout(()=>tone(f,.3),j*80));top([g0[0]+k,g0[1]]);await wait(850);$('goal').classList.remove('hit');shout('');place2(0);await wait(150)}
+place2(frac());await wait(r.goals?300:650);if(!r.goals){shout('Close!');await wait(450);shout('')}$('run').classList.remove('go');
+board('They break',`Danger was ${Math.round(r.dg*100)}%`,'');tone(110,.3,'sine',.2);await wait(750);
+if(r.against){shout('Conceded');tone(98,.7,'sawtooth',.07);top()}else{shout(r.dg>.3?'Saved!':'Cleared');tone(330,.2)}await wait(800);shout('');
+if(level(S,r.type)>lv){board(nm,'Practice pays off',`Level ${lv+1}`);tone(523,.3);await wait(600)}
+busy=false;reroll=2;if(S.mode&&!G.att)return dayEnd();if(out)ft(out);else{fresh=more;if(G.et&&G.att==1){shout('Extra time');setTimeout(()=>shout(''),900)}render()}}
+$('scene').addEventListener('click',()=>{if(busy)fast=true});
+const evs=l=>{const a=l.ev.filter(e=>e[1]),b=l.ev.filter(e=>!e[1]);return(a.length?`<p><b>Scorers:</b> ${a.map(e=>`${e[1]} ${e[0]}′`).join(', ')}</p>`:'')+(b.length?`<p>Conceded: ${b.map(e=>e[0]+'′').join(', ')}</p>`:'<p>Clean sheet, worth an extra coin.</p>')};
+function ft(l){tone(880,.5,'square',.05);if(l.w)roar(2,.15);sheet(`<h2>${l.w?(l.pens?'Won on penalties':'Full time: a win'):l.d?'Full time: a draw':l.pens?'Lost on penalties':'Full time: beaten'}</h2><div class="tie"><div class="v"><div>${shirt(l.home?ME:l.op,60)}<b>${l.home?ME:l.op}</b></div><i style="font-size:38px">${l.home?l.gf:l.ga}–${l.home?l.ga:l.gf}</i><div>${shirt(l.home?l.op:ME,60)}<b>${l.home?l.op:ME}</b></div></div>${l.pens?`<small>${l.pens.join('–')} on penalties</small>`:''}</div>${evs(l)}${l.kd=='cup'?`<p><b>${CUP[l.cr][0]}.</b> ${l.w?l.cr==12?'You have won the FA Cup!':`${l.gap>0?'A giant-killing! ':''}Into the hat for the ${CUP[l.cr+1][0].toLowerCase()} on ${dt(cupDate(S,l.cr+1))}.`:'Out of the cup.'}</p>`:''}${S.loanOff?`<p>${SQ[S.loanOff].n} has gone back to his parent club.</p>`:''}<p style="font-weight:800">${l.pay} ${coinS} earned${l.r>=0?`. ${S.fin?'You finish':'You are'} ${ord(place(S))}`:''}</p>
+<div class="row">${l.r>=0?'<button class="btn" id="dy">Other results</button>':''}<button class="btn go" id="cl">Continue</button></div>`);S.loanOff=null;save();$('cl').onclick=onward;if($('dy'))$('dy').onclick=()=>{day(l.r);$('cl').onclick=onward}}
+function onward(){shut();if(S.phase=='end')return end();tab='next';hub();if(S.po&&!S.poSeen){S.poSeen=1;save();sheet(`<h2>Into the play-offs</h2><p>You finished ${ord(S.fin.pos)}. ${S.po.r==0?'Win three':S.fin.pos<=DIV[S.tier].auto+2&&DIV[S.tier].po==6?'You skip the quarter-final, so win two':'Win two'} one-off matches and you go up. Level after 90 minutes means one extra-time attack, then penalties.</p><button class="btn go" id="cl">Let’s have it</button>`);$('cl').onclick=shut}}
+function end(){show('hub');S.poSeen=0;const f=S.fin,d=DIV[S.tier],H={won:'Champions of England',up:'Promoted!',down:'Relegated',stay:'Same again next year',safe:'A lucky escape'}[f.res];tab='tab';hub();if(f.res=='up'||f.res=='won')roar(3,.25);const top3=Object.entries(S.top).sort((a,b)=>b[1]-a[1]).slice(0,3);
+sheet(`<h2>${H}</h2><div class="big">${ord(f.pos)}</div><p>${f.res=='won'?`${ME} have won the Premier League. From the eighth tier to the top, in ${S.hist.length+1} season${S.hist.length?'s':''}. You can carry on and defend it.`:f.res=='up'?`${ME} go up to the ${DIV[S.tier+1].n}${f.pos>d.auto?' through the play-offs':''}.`:f.res=='down'?`${ME} drop into the ${DIV[S.tier-1].n}.`:f.res=='safe'?`You finished in the bottom four, but the league grants ${ME} a reprieve. You stay in ${d.s}.`:`${ME} stay in ${d.s}.`}</p>${f.up.length&&S.tier<7?`<p><b>Promoted:</b> ${f.up.join(', ')}</p>`:''}<p><b>Bottom places:</b> ${f.down.join(', ')}</p>${f.pos&&S.trophies.length?`<p><b>Trophy cabinet:</b> ${S.trophies.join(', ')}</p>`:''}${top3.length?`<p><b>All-time scorers:</b> ${top3.map(x=>x[0]+' '+x[1]).join(', ')}</p>`:''}<p style="font-weight:800">Prize money: ${f.prize} ${coinS}</p><button class="btn go" id="cl">Start the ${S.season+1}/${(S.season+2)%100} season</button>`);
+$('cl').onclick=()=>{nextSeason(S);tab='next';save();shut();hub();if(S.kids&&S.kids.length){sheet(`<h2>From the academy</h2><p>${S.kids.length>1?'These youngsters join':'This youngster joins'} your deck for the new season.</p><div class="pick">${S.kids.map(i=>cardH(card(S,i))).join('')}</div><button class="btn go" id="cl">Welcome aboard</button>`);S.kids=[];save();$('cl').onclick=shut}}}
+function askDil(){const d=DIL[S.dil.i];sheet(`<h2>${d.t}</h2><p style="font-size:18px">${d.q}</p>${d.o.map(([n,e],j)=>`<button class="btn" data-o="${j}">${n}<small>${e.p?'Could go either way':say(e)}</small></button>`).join('')}`);all($('over'),'[data-o]',b=>{const e=choose(S,+b.dataset.o);save();tone((e.m||0)<0?196:440,.25);sheet(`<h2>${d.t}</h2>${e.say?`<p style="font-size:18px">${e.say}</p>`:''}<div class="note">${say(e)}</div><button class="btn go" id="cl">Back to work</button>`);$('cl').onclick=()=>{shut();hub()}})}
+/* one-off modes */
+const enter=m=>{if(!S||!S.mode)main=S;S=m;fresh=[...S.g.hand];kick()},leave=()=>{RAND=Math.random;S=main;busy=false;shut();if(S)resume();else title()};
+const today=()=>{const d=new Date;return''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')},stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+function dayMenu(){const k=today(),b=X.day[k];let n=0,d=new Date;if(!b)d.setDate(d.getDate()-1);for(;;){const q=''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');if(!X.day[q])break;n++;d.setDate(d.getDate()-1)}
+sheet(`<h2>Daily challenge</h2><p>One match with the same cards, squad and opponent for everyone who plays today. A new one arrives at midnight.</p>${b?`<div class="note">Your result today: ${b.gf}–${b.ga}, ${F(b.p)} points</div>`:''}<p><b>Streak: ${n} day${n==1?'':'s'}</b></p><button class="btn go" id="dg">${b?'Play again for practice':'Kick off'}</button><button class="btn" id="cl">Back</button>`);$('cl').onclick=shut;$('dg').onclick=()=>enter(daily(k))}
+function dayEnd(){const l={gf:G.gf,ga:G.ga,p:G.p},first=!X.day[S.key];if(first){X.day[S.key]=l;saveX()}roar(1.5,.15);const tx=`Up the Pyramid, ${S.key.slice(6)}/${S.key.slice(4,6)}: ${l.gf}–${l.ga} against ${G.op}, ${F(l.p)} points`;
+sheet(`<h2>${l.gf>l.ga?'Daily win':l.gf==l.ga?'Daily draw':'Daily defeat'}</h2><div class="big">${l.gf}–${l.ga}</div><p style="text-align:center;font-weight:800">${F(l.p)} points against ${G.op}</p><p>${first?'That is your result for today.':'Practice only. Your first result stands.'}</p><button class="btn" id="cp">Copy result</button><p id="tx" style="user-select:text;-webkit-user-select:text" hidden>${tx}</p><button class="btn go" id="cl">Done</button>`);$('cl').onclick=leave;$('cp').onclick=()=>{const no=()=>{$('tx').hidden=false;$('cp').textContent='Select the text below'};try{navigator.clipboard.writeText(tx).then(()=>$('cp').textContent='Copied',no)}catch(e){no()}}}
+function setMenu(){const t=Object.values(X.set).reduce((a,b)=>a+b,0);sheet(`<h2>Set pieces</h2><p>One hand, one attack. Pick the right cards in the right order. ${t} of ${PUZ.length*3} stars.${S&&!S.mode?' Each new star pays your club a coin.':''}</p><div class="sets">${PUZ.map((_,i)=>`<button class="btn ${X.set[i]==3?'go':''}" data-i="${i}" aria-label="Set piece ${i+1}, ${X.set[i]||0} stars">${i+1}<small>${stars(X.set[i]||0)}</small></button>`).join('')}</div><button class="btn" id="cl">Back</button>`);$('cl').onclick=()=>S&&S.mode?leave():shut();all($('over'),'[data-i]',b=>enter(puzzle(+b.dataset.i)))}
+function setEnd(t){const p=t/S.par,n=p>=.9999?3:p>=.85?2:p>=.6?1:0,i=S.pi,o=X.set[i]||0,up=Math.max(0,n-o);if(up){X.set[i]=n;saveX();if(main){main.coins+=up;const s=S;S=main;save();S=s}}if(n)roar(1,.15);const sol=S.sol.map(c=>card(S,c));
+sheet(`<h2>${['Over the bar','On target','Top corner','Unstoppable'][n]}</h2><div class="big" style="color:#b98a00">${stars(n)}</div><p style="font-weight:800;text-align:center">${F(t)} of a possible ${F(S.par)}</p>${up&&main?`<p>${up} ${coinS} for your club.</p>`:''}<div id="sol"></div><div class="row"><button class="btn" id="rt">Try again</button>${n<3?'<button class="btn" id="sh">Show the answer</button>':''}</div><div class="row"><button class="btn" id="cl">All set pieces</button>${i<PUZ.length-1?'<button class="btn go" id="nx">Next one</button>':''}</div>`);
+$('rt').onclick=()=>enter(puzzle(i));$('cl').onclick=setMenu;if($('nx'))$('nx').onclick=()=>enter(puzzle(i+1));if($('sh'))$('sh').onclick=()=>{$('sol').innerHTML=`<p style="margin-bottom:6px">Lay these from left to right:</p><div class="pick">${sol.map(c=>cardH(c)).join('')}</div>`;$('sh').disabled=true}}
+const RULES2='<p><b>Morale</b> lifts or sinks every attack. Results and dressing-room dilemmas move it.</p><p><b>Links</b> reward squad members from the same group. <b>Loans</b> give you a sixth man for five matches.</p><p>The <b>FA Cup</b> slots in between league matches. A level tie goes to extra time and penalties, and beating a bigger club pays extra.</p>';
+const RULES='<p>Tap cards to lay a poker hand, then <b>Attack</b>. Every card you lay counts, so fill spare slots. An attack is worth skill × belief, and that pushes the ball towards goal. Each goal in a match is harder than the last.</p><p>After each attack the other side breaks. Every <b>Glove</b> you lay cuts the danger, so balance scoring with defending.</p><p>The yellow slot wears the <b>captain’s armband</b>: the card there scores twice. It moves one slot right after each attack.</p><p>You get four attacks and three subs. Spend coins on your squad between matches, and train them as you climb.</p>';
+function menu(){const live=S.phase=='play';sheet(`<h2>Hands</h2><div class="lv">${Object.keys(HANDS).reverse().map(t=>{const b=base(S,t);return`<span>${HANDS[t][0]}</span><span>Lv ${level(S,t)}</span><span>${b[0]} × ${b[1]}</span>`}).join('')}</div><p>Hands level up the more you play them.</p>${live&&!S.mode?RULES:''}${S.trophies.length?`<h2 style="font-size:22px">Trophy cabinet</h2><p>${S.trophies.join('<br>')}</p>`:''}${S.hist&&S.hist.length?`<h2 style="font-size:22px">Club history</h2><div class="lv" style="grid-template-columns:auto 1fr auto">${S.hist.map(h=>`<span>${h[0]}/${(h[0]+1)%100}</span><span style="text-align:left">${DIV[h[1]].s}</span><span>${ord(h[2])}${{up:', up',down:', down',won:', won'}[h[3]]||''}</span>`).join('')}</div>`:''}<div class="row"><button class="btn" id="mu">Sound: ${mute?'off':'on'}</button>${S.mode?'<button class="btn" id="lv">Leave</button>':live?'':'<button class="btn" id="qt">Start over</button>'}</div><button class="btn go" id="cl">Back</button><p style="font-size:14px">Unofficial. Not connected to any club or league. Fixtures are drawn up by the game, shirt colours are approximate and every player is made up.</p>`);
+$('cl').onclick=shut;$('mu').onclick=()=>{mute=!mute;menu()};if($('lv'))$('lv').onclick=leave;if($('qt'))$('qt').onclick=()=>{if($('qt').dataset.y){S=null;save();title()}else{$('qt').dataset.y=1;$('qt').textContent='Lose this career?'}}}
+function resume(){shut();if(S.phase=='end')end();else if(S.phase=='play'){fresh=[];if(S.g.att)draw(S);kick()}else{hub();if(S.shop.job){tab='sq';hub();service()}}}
+function title(){shut();show('title');$('tbtn').innerHTML=(S?'<button class="btn" id="co">Continue</button>':'')+'<button class="btn go" id="nw">New career</button>';$('tb2').innerHTML='<button class="btn" id="t1">Daily challenge</button><button class="btn" id="t2">Set pieces</button>';$('t1').onclick=dayMenu;$('t2').onclick=setMenu;if(S)$('co').onclick=resume;
+$('nw').onclick=()=>{if(S&&!$('nw').dataset.y){$('nw').dataset.y=1;$('nw').textContent='Replace your save?';return}S=newCareer();tab='next';save();hub();tone(262,.3);sheet(`<h2>How to play</h2>${RULES}<button class="btn go" id="cl">To the ground</button>`);$('cl').onclick=shut}}
+addEventListener('resize',()=>S&&!busy&&$('play').classList.contains('on')&&S.g&&render());
+const boot=d=>{const l=d&&d.S;if(l)S=l;else try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||S.v!=2)S=null;if(S)upgrade(S);S&&l&&!d.t?resume():title()},hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({S:S&&S.mode?main:S,t:$('title').classList.contains('on')}));hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
+if(/\.github\.io$/.test(location.hostname)&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
