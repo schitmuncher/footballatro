@@ -6,6 +6,15 @@ A football card game for phones. Lay poker hands to score goals and take Nantwic
 
 On Android, open that link in Chrome, then choose **Add to Home screen** (or **Install app**) from the menu. It works offline after the first visit.
 
+## Controls
+
+- **Drag** a card onto the pitch, between slots, or along your hand to sort it your way
+- **Flick** a card up to lay it, or down to take it back. A tap works too
+- Drop a card on a full slot to **swap** it
+- **Slide** squad members along their row to change the order they act in
+- **Swipe** sideways between the club tabs
+- **Keyboard:** left and right move along the cards, Shift with them carries a card, up lays it, down takes it back
+
 ## What's in it
 
 - Eight divisions with the real 2026/27 clubs, full home and away fixtures, live tables, play-offs, promotion and relegation
