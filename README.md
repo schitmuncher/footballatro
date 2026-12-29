@@ -18,6 +18,8 @@ On Android, open that link in Chrome, then choose **Add to Home screen** (or **I
 ## What's in it
 
 - Eight divisions with the real 2026/27 clubs, full home and away fixtures, live tables, play-offs, promotion and relegation
+- Tactics before every attack, a choice of team talk at half-time, and saves you make yourself
+- Eight styles of opponent, derbies, grudge matches and a small bet on every game
 - FA Cup from the preliminary round to the final
 - 26 squad characters to sign, train, loan and link together
 - Morale, dressing-room dilemmas, an academy and six ground upgrades
@@ -33,6 +35,8 @@ The whole game is `index.html`, with no build step. Near the top of the first sc
 - `DIL` holds the dilemmas
 - `MARK` sets how hard it is to score in each division
 - `GR` holds the ground upgrades
+- `STYLE` holds how clubs play, `TALK` the half-time choices, `BET` the match bets
+- `CLASS` sets how much better hands are worth
 
 Saves live in your own browser, so they don't move between devices.
 
